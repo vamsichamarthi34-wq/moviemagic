@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard — {{ app_name }}{% endblock %}
+
+{% block content %}
+{% include "admin/_nav.html" %}
+
+<!-- KPI Stats -->
+<div class="row g-3 mb-4">
+  <div class="col-6 col-lg-3">
+    <div class="mm-surface-gold p-3">
+      <div class="small text-secondary">Registered Users</div>
+      <div class="fs-2 fw-bold text-white">{{ stats.total_users }}</div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="mm-surface-gold p-3">
+      <div class="small text-secondary">Movies Catalog</div>
+      <div class="fs-2 fw-bold text-warning">{{ stats.total_movies }}</div>
+      <div class="small text-secondary">{{ stats.total_cinemas }} Cinemas • {{ stats.total_shows }} Shows</div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="mm-surface-gold p-3">
+      <div class="small text-secondary">Bookings &amp; Tickets</div>
+      <div class="fs-2 fw-bold text-success">{{ stats.total_bookings }}</div>
+      <div class="small text-secondary">{{ stats.total_tickets_sold }} Confirmed Tickets</div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="mm-surface-gold p-3">
+      <div class="small text-secondary">Demo Booking Revenue</div>
+      <div class="fs-2 fw-bold text-danger">{{ currency }}{{ '%.2f'|format(stats.demo_revenue) }}</div>
+      <div class="small text-secondary">Academic Demo Transactions</div>
+    </div>
+  </div>
+</div>
+
+<!-- Recent Bookings -->
+<div class="mm-surface p-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h5 class="fw-bold text-white mb-0">Recent Bookings</h5>
+    <a href="{{ url_for('admin.view_bookings') }}" class="btn btn-sm btn-mm-outline">View All Bookings</a>
+  </div>
+  {% if recent_bookings %}
+    <div class="table-responsive">
+      <table class="table table-mm align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Booking ID</th>
+            <th>Customer</th>
+            <th>Movie</th>
+            <th>Showtime</th>
+            <th>Seats</th>
+            <th>Amount</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for b in recent_bookings %}
+          <tr>
+            <td class="fw-semibold text-warning">{{ b.booking_id }}</td>
+            <td>{{ b.user_name }}<div class="small text-secondary">{{ b.user_email }}</div></td>
+            <td>{{ b.movie_title }}</td>
+            <td class="small">{{ b.show_date }} {{ b.show_time }}</td>
+            <td>{{ b.selected_seats|join(', ') }}</td>
+            <td>{{ currency }}{{ '%.2f'|format(b.total_amount) }}</td>
+            <td><span class="badge {% if b.booking_status == 'CONFIRMED' %}bg-success{% else %}bg-secondary{% endif %}">{{ b.booking_status }}</span></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p class="text-secondary mb-0">No bookings recorded yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}429 Too Many Requests — {{ app_name }}{% endblock %}
+{% block content %}
+<div class="mm-surface p-5 text-center my-4">
+  <h1 class="display-4 fw-bold text-warning">429</h1>
+  <h3 class="text-white mb-2">Rate Limit Exceeded</h3>
+  <p class="text-secondary mb-4">Too many requests in a short time. Please wait {{ retry_after|default(60) }} seconds before retrying.</p>
+  <a href="{{ url_for('main.index') }}" class="btn btn-mm-outline">Return Home</a>
+</div>
+{% endblock %}

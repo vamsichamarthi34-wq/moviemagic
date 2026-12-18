@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600">
+  <defs>
+    <linearGradient id="sky10" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#12061e"/>
+      <stop offset="55%" stop-color="#581c87"/>
+      <stop offset="100%" stop-color="#9f1239"/>
+    </linearGradient>
+    <linearGradient id="scrim10" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#05060b" stop-opacity="0"/>
+      <stop offset="65%" stop-color="#05060b" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#05060b" stop-opacity="0.96"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="600" fill="url(#sky10)"/>
+  
+      <circle cx="319" cy="23" r="0.6" fill="#e9d5ff" opacity="0.25"/><circle cx="96" cy="112" r="1.2" fill="#e9d5ff" opacity="0.39"/><circle cx="233" cy="201" r="1.7999999999999998" fill="#e9d5ff" opacity="0.53"/><circle cx="370" cy="290" r="0.6" fill="#e9d5ff" opacity="0.67"/><circle cx="147" cy="39" r="1.2" fill="#e9d5ff" opacity="0.81"/><circle cx="284" cy="128" r="1.7999999999999998" fill="#e9d5ff" opacity="0.25"/><circle cx="61" cy="217" r="0.6" fill="#e9d5ff" opacity="0.39"/><circle cx="198" cy="306" r="1.2" fill="#e9d5ff" opacity="0.53"/><circle cx="335" cy="55" r="1.7999999999999998" fill="#e9d5ff" opacity="0.67"/><circle cx="112" cy="144" r="0.6" fill="#e9d5ff" opacity="0.81"/><circle cx="249" cy="233" r="1.2" fill="#e9d5ff" opacity="0.25"/><circle cx="26" cy="322" r="1.7999999999999998" fill="#e9d5ff" opacity="0.39"/><circle cx="163" cy="71" r="0.6" fill="#e9d5ff" opacity="0.53"/><circle cx="300" cy="160" r="1.2" fill="#e9d5ff" opacity="0.67"/><circle cx="77" cy="249" r="1.7999999999999998" fill="#e9d5ff" opacity="0.81"/><circle cx="214" cy="338" r="0.6" fill="#e9d5ff" opacity="0.25"/><circle cx="351" cy="87" r="1.2" fill="#e9d5ff" opacity="0.39"/><circle cx="128" cy="176" r="1.7999999999999998" fill="#e9d5ff" opacity="0.53"/><circle cx="265" cy="265" r="0.6" fill="#e9d5ff" opacity="0.67"/><circle cx="42" cy="354" r="1.2" fill="#e9d5ff" opacity="0.81"/><circle cx="179" cy="103" r="1.7999999999999998" fill="#e9d5ff" opacity="0.25"/><circle cx="316" cy="192" r="0.6" fill="#e9d5ff" opacity="0.39"/><circle cx="93" cy="281" r="1.2" fill="#e9d5ff" opacity="0.53"/><circle cx="230" cy="30" r="1.7999999999999998" fill="#e9d5ff" opacity="0.67"/><circle cx="367" cy="119" r="0.6" fill="#e9d5ff" opacity="0.81"/><circle cx="144" cy="208" r="1.2" fill="#e9d5ff" opacity="0.25"/><circle cx="281" cy="297" r="1.7999999999999998" fill="#e9d5ff" opacity="0.39"/><circle cx="58" cy="46" r="0.6" fill="#e9d5ff" opacity="0.53"/><circle cx="195" cy="135" r="1.2" fill="#e9d5ff" opacity="0.67"/><circle cx="332" cy="224" r="1.7999999999999998" fill="#e9d5ff" opacity="0.81"/><circle cx="109" cy="313" r="0.6" fill="#e9d5ff" opacity="0.25"/><circle cx="246" cy="62" r="1.2" fill="#e9d5ff" opacity="0.39"/><circle cx="23" cy="151" r="1.7999999999999998" fill="#e9d5ff" opacity="0.53"/><circle cx="160" cy="240" r="0.6" fill="#e9d5ff" opacity="0.67"/><circle cx="297" cy="329" r="1.2" fill="#e9d5ff" opacity="0.81"/><circle cx="74" cy="78" r="1.7999999999999998" fill="#e9d5ff" opacity="0.25"/><circle cx="211" cy="167" r="0.6" fill="#e9d5ff" opacity="0.39"/><circle cx="348" cy="256" r="1.2" fill="#e9d5ff" opacity="0.53"/><circle cx="125" cy="345" r="1.7999999999999998" fill="#e9d5ff" opacity="0.67"/><circle cx="262" cy="94" r="0.6" fill="#e9d5ff" opacity="0.81"/>
+      <!-- Crimson Blood Moon & Ancient Haveli -->
+      <circle cx="200" cy="155" r="72" fill="#e11d48" opacity="0.72"/>
+      <path d="M60 335 L60 225 L110 185 L160 225 L160 250 L240 250 L240 215 L290 175 L340 215 L340 335 Z" fill="#090412"/>
+      <!-- Glowing Lantern -->
+      <circle cx="200" cy="245" r="24" fill="#fde047" opacity="0.35"/>
+      <rect x="192" y="236" width="16" height="22" rx="3" fill="#fde047"/>
+    
+  <rect width="400" height="600" fill="url(#scrim10)"/>
+  <rect x="14" y="14" width="372" height="572" rx="16" fill="none" stroke="#fde047" stroke-opacity="0.35" stroke-width="1.5"/>
+  <text x="200" y="42" text-anchor="middle" fill="#fde047" font-family="Arial,sans-serif" font-size="11" font-weight="bold" letter-spacing="3">MADDOCK SUPERNATURAL UNIVERSE</text>
+  <text x="200" y="428" text-anchor="middle" fill="#ffffff" font-family="Georgia,serif" font-size="36" font-weight="bold" letter-spacing="2">STREE 2</text>
+  <text x="200" y="464" text-anchor="middle" fill="#fde047" font-family="Arial,sans-serif" font-size="20" font-weight="bold" letter-spacing="3">SARKATE KA AATANK</text>
+  <text x="200" y="504" text-anchor="middle" fill="#cbd5e1" font-family="Arial,sans-serif" font-size="9.5" letter-spacing="1.4">RAJKUMMAR RAO • SHRADDHA KAPOOR • PANKAJ TRIPATHI</text>
+  <rect x="86" y="528" width="228" height="26" rx="13" fill="rgba(0,0,0,0.65)" stroke="#fde047" stroke-opacity="0.55"/>
+  <text x="200" y="545" text-anchor="middle" fill="#f8fafc" font-family="Arial,sans-serif" font-size="10.5" font-weight="bold" letter-spacing="1.5">HINDI HORROR COMEDY</text>
+</svg>

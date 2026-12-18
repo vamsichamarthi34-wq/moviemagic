@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+
+{% block title %}Select Seats — {{ movie.title }} — {{ app_name }}{% endblock %}
+
+{% block content %}
+<!-- Show Summary Header -->
+<div class="mm-surface-gold p-4 mb-4">
+  <div class="row align-items-center g-3">
+    <div class="col-md-8">
+      <span class="badge bg-danger mb-2">Step 2 of 3: Seat Selection</span>
+      <h1 class="h3 fw-bold text-white mb-1">{{ movie.title }}</h1>
+      <p class="text-warning mb-0">
+        <i class="fa-solid fa-building me-1"></i>{{ cinema.cinema_name }}, {{ cinema.city }}
+        &nbsp;•&nbsp; <i class="fa-regular fa-calendar me-1"></i>{{ show.show_date }}
+        &nbsp;•&nbsp; <i class="fa-regular fa-clock me-1"></i>{{ show.show_time }}
+        &nbsp;•&nbsp; {{ show.screen_name }}
+      </p>
+    </div>
+    <div class="col-md-4 text-md-end">
+      <div class="small text-secondary">Available Seats</div>
+      <div class="fs-4 fw-bold text-success">
+        <span id="live-available-count">{{ show.available_seats }}</span> / {{ show.seat_capacity }}
+      </div>
+      <button type="button" id="refresh-seats-btn" class="btn btn-sm btn-mm-outline mt-1">
+        <i class="fa-solid fa-arrows-rotate me-1"></i>Refresh Availability
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4" id="seat-selector-app"
+     data-max-seats="{{ max_seats }}"
+     data-currency="{{ currency }}"
+     data-show-id="{{ show.show_id }}">
+  <!-- Theater Seat Map -->
+  <div class="col-lg-8">
+    <div class="mm-surface p-4">
+      <!-- Legend -->
+      <div class="d-flex flex-wrap justify-content-center gap-4 mb-4 small">
+        <span><span class="seat-legend-box bg-dark border border-secondary me-1"></span> Available</span>
+        <span><span class="seat-legend-box bg-warning me-1"></span> Selected</span>
+        <span><span class="seat-legend-box bg-secondary opacity-50 me-1"></span> Booked</span>
+        <span><span class="seat-legend-box bg-danger bg-opacity-50 border border-danger me-1"></span> Unavailable</span>
+      </div>
+
+      <!-- Screen Indicator -->
+      <div class="cinema-screen-wrapper">
+        <div class="cinema-screen"></div>
+        <div class="small text-uppercase text-warning letter-spacing-1 fw-semibold">
+          All Eyes This Way — Cinema Screen
+        </div>
+      </div>
+
+      <div id="seat-limit-warning" class="alert alert-warning py-2 small d-none"></div>
+
+      <!-- Rows -->
+      <div class="seat-grid-scroll">
+        {% set ns = namespace(prev_cat='') %}
+        {% for row_info in seat_rows %}
+          {% if row_info.category != ns.prev_cat %}
+            <div class="text-center small text-warning fw-semibold mt-3 mb-2">
+              {{ row_info.category }} Class — {{ currency }}{{ '%.2f'|format(row_info.price) }}
+            </div>
+            {% set ns.prev_cat = row_info.category %}
+          {% endif %}
+          <div class="seat-row">
+            <span class="seat-row-label">{{ row_info.row }}</span>
+            {% for seat in row_info.seats %}
+              {% if seat.col == 7 %}
+                <span class="seat-aisle-gap" aria-hidden="true"></span>
+              {% endif %}
+              <button
+                type="button"
+                class="seat-btn tier-{{ seat.category|lower }} {{ seat.status }}"
+                data-seat="{{ seat.seat_id }}"
+                data-category="{{ seat.category }}"
+                data-price="{{ seat.price }}"
+                aria-label="Seat {{ seat.seat_id }} ({{ seat.category }}, {{ seat.status }})"
+                aria-pressed="false"
+                {% if seat.status != 'available' %}disabled{% endif %}>
+                {{ seat.col }}
+              </button>
+            {% endfor %}
+            <span class="seat-row-label">{{ row_info.row }}</span>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Booking Summary -->
+  <div class="col-lg-4">
+    <div class="mm-surface-gold p-4 sticky-top" style="top: 86px;">
+      <h5 class="fw-bold text-white mb-3"><i class="fa-solid fa-receipt text-warning me-2"></i>Ticket Summary</h5>
+
+      <div class="mb-3">
+        <div class="small text-secondary mb-1">Seat Categories</div>
+        <div class="d-flex justify-content-between small"><span>Silver (A–C)</span><span class="text-light">{{ currency }}{{ '%.2f'|format(show.pricing['Silver']) }}</span></div>
+        <div class="d-flex justify-content-between small"><span>Gold (D–F)</span><span class="text-warning">{{ currency }}{{ '%.2f'|format(show.pricing['Gold']) }}</span></div>
+        <div class="d-flex justify-content-between small"><span>Platinum (G–H)</span><span class="text-danger">{{ currency }}{{ '%.2f'|format(show.pricing['Platinum']) }}</span></div>
+      </div>
+
+      <hr class="border-secondary opacity-25">
+
+      <div class="mb-3">
+        <div class="small text-secondary mb-1">Selected Seats (<span id="ticket-count-display">0</span> / {{ max_seats }})</div>
+        <div id="selected-seats-display" class="min-vh-0"></div>
+        <div id="category-breakdown" class="small text-warning mt-1"></div>
+      </div>
+
+      <div class="d-flex justify-content-between align-items-center py-3 border-top border-bottom border-secondary border-opacity-25 mb-4">
+        <span class="fw-semibold text-light">Total Amount</span>
+        <span id="total-price-display" class="fs-3 fw-bold text-warning">{{ currency }}0.00</span>
+      </div>
+
+      <form action="{{ url_for('bookings.checkout') }}" method="POST">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="show_id" value="{{ show.show_id }}">
+        <input type="hidden" id="selected-seats-input" name="selected_seats" value="">
+        <button id="proceed-checkout-btn" type="submit" class="btn btn-mm-red btn-lg w-100" disabled>
+          {% if current_user.is_authenticated %}
+            Proceed to Review &amp; Pay <i class="fa-solid fa-arrow-right ms-1"></i>
+          {% else %}
+            Sign In to Continue <i class="fa-solid fa-arrow-right ms-1"></i>
+          {% endif %}
+        </button>
+      </form>
+      <p class="small text-secondary text-center mt-2 mb-0">
+        <i class="fa-solid fa-shield-halved text-success me-1"></i>Server-side atomic seat locking prevents double booking.
+      </p>
+    </div>
+  </div>
+</div>
+{% endblock %}

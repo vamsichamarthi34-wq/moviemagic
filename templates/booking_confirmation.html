@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block title %}Booking Confirmed {{ booking.booking_id }} — {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="mm-ticket-card p-4 p-lg-5 shadow-lg">
+      <div class="text-center mb-4">
+        <div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-success bg-opacity-25 text-success mb-3" style="width: 68px; height: 68px;">
+          <i class="fa-solid fa-circle-check fa-2x"></i>
+        </div>
+        <h1 class="h2 fw-bold text-white mb-1">
+          {% if booking.booking_status == 'CANCELLED' %}Booking Cancelled{% else %}Booking Confirmed!{% endif %}
+        </h1>
+        <p class="text-warning mb-2">"Your Movie. Your Moment. Your Magic."</p>
+        <span class="badge bg-dark border border-warning text-warning px-3 py-2 fs-6">
+          Booking ID: {{ booking.booking_id }}
+        </span>
+      </div>
+
+      <div class="mm-surface p-4 mb-4">
+        <div class="row g-3">
+          <div class="col-sm-6">
+            <div class="small text-secondary">Movie</div>
+            <div class="fw-bold text-white fs-5">{{ booking.movie_title }}</div>
+          </div>
+          <div class="col-sm-6">
+            <div class="small text-secondary">Status</div>
+            <span class="badge {% if booking.booking_status == 'CONFIRMED' %}bg-success{% else %}bg-secondary{% endif %} px-3 py-1">
+              {{ booking.booking_status }}
+            </span>
+          </div>
+          <div class="col-sm-6">
+            <div class="small text-secondary">Cinema &amp; City</div>
+            <div class="text-light fw-semibold">{{ booking.cinema_name }} ({{ booking.city }})</div>
+          </div>
+          <div class="col-sm-6">
+            <div class="small text-secondary">Show Date &amp; Time</div>
+            <div class="text-warning fw-semibold">{{ booking.show_date }} at {{ booking.show_time }}</div>
+          </div>
+          <div class="col-sm-6">
+            <div class="small text-secondary">Selected Seats ({{ booking.ticket_count }} ticket{{ '' if booking.ticket_count == 1 else 's' }})</div>
+            <div class="mt-1">
+              {% for seat in booking.selected_seats %}
+                <span class="badge bg-warning text-dark me-1">{{ seat }}</span>
+              {% endfor %}
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="small text-secondary">Total Amount</div>
+            <div class="text-warning fw-bold fs-4">{{ currency }}{{ '%.2f'|format(booking.total_amount) }}</div>
+            <div class="small text-secondary">{{ booking.payment_mode }}</div>
+          </div>
+          <div class="col-12">
+            <div class="small text-secondary">Booked At</div>
+            <div class="small text-light">{{ booking.created_at }}</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Honest SNS Notification Status -->
+      <div class="alert {% if booking.sns_notified %}alert-success{% elif booking.sns_status == 'local_simulation' %}alert-info{% else %}alert-warning{% endif %} mb-4">
+        <div class="d-flex align-items-start gap-2">
+          <i class="fa-solid fa-bell mt-1"></i>
+          <div class="small">
+            <strong>Notification Status:</strong>
+            {% if booking.sns_notified %}
+              Amazon SNS confirmation sent! (Message ID: <code>{{ booking.sns_message_id }}</code>)
+            {% elif booking.sns_status == 'local_simulation' %}
+              Local Development Mode — AWS SNS publishing is disabled (<code>SNS_ENABLED=false</code>). A notification preview was logged locally to <code>instance/sns_outbox.log</code>.
+            {% else %}
+              Your booking is confirmed in the database, but AWS SNS notification could not be sent (Status: <code>{{ booking.sns_status }}</code>).
+            {% endif %}
+          </div>
+        </div>
+      </div>
+
+      <div class="d-flex flex-wrap justify-content-center gap-3">
+        <a href="{{ url_for('bookings.my_bookings') }}" class="btn btn-mm-gold px-4">
+          <i class="fa-solid fa-ticket me-2"></i>View My Bookings
+        </a>
+        <a href="{{ url_for('movies.catalog') }}" class="btn btn-mm-outline px-4">
+          <i class="fa-solid fa-film me-2"></i>Book Another Movie
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

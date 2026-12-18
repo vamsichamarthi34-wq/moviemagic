@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}My Dashboard — {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="mm-surface-gold p-4 mb-4">
+  <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+    <div>
+      <span class="badge bg-warning text-dark mb-2">Member Profile</span>
+      <h1 class="h3 fw-bold text-white mb-1">Welcome, {{ current_user.name }}</h1>
+      <p class="small text-secondary mb-0">
+        {{ current_user.email }} &nbsp;•&nbsp; {{ current_user.phone or 'No phone provided' }}
+      </p>
+    </div>
+    <div class="d-flex gap-2">
+      <a href="{{ url_for('bookings.my_bookings') }}" class="btn btn-mm-outline">All My Bookings</a>
+      <a href="{{ url_for('movies.catalog') }}" class="btn btn-mm-red">Book Tickets</a>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-3">
+    <div class="mm-surface p-3">
+      <div class="small text-secondary">Total Bookings</div>
+      <div class="fs-2 fw-bold text-white">{{ total_bookings }}</div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="mm-surface p-3">
+      <div class="small text-secondary">Active / Confirmed</div>
+      <div class="fs-2 fw-bold text-success">{{ confirmed_count }}</div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="mm-surface p-3">
+      <div class="small text-secondary">Tickets Purchased</div>
+      <div class="fs-2 fw-bold text-warning">{{ total_tickets }}</div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="mm-surface p-3">
+      <div class="small text-secondary">Demo Spend</div>
+      <div class="fs-2 fw-bold text-danger">{{ currency }}{{ '%.2f'|format(total_spent) }}</div>
+    </div>
+  </div>
+</div>
+
+<div class="mm-surface p-4">
+  <h5 class="fw-bold text-white mb-3">Recent Bookings</h5>
+  {% if bookings %}
+    <div class="table-responsive">
+      <table class="table table-mm align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Booking ID</th>
+            <th>Movie</th>
+            <th>Cinema</th>
+            <th>Date &amp; Time</th>
+            <th>Seats</th>
+            <th>Total</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for b in bookings %}
+          <tr>
+            <td><a href="{{ url_for('bookings.confirmation', booking_id=b.booking_id) }}" class="fw-semibold">{{ b.booking_id }}</a></td>
+            <td>{{ b.movie_title }}</td>
+            <td class="small text-secondary">{{ b.cinema_name }}</td>
+            <td class="small">{{ b.show_date }} {{ b.show_time }}</td>
+            <td>{{ b.selected_seats|join(', ') }}</td>
+            <td class="text-warning fw-semibold">{{ currency }}{{ '%.2f'|format(b.total_amount) }}</td>
+            <td><span class="badge {% if b.booking_status == 'CONFIRMED' %}bg-success{% else %}bg-secondary{% endif %}">{{ b.booking_status }}</span></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p class="text-secondary mb-0">You have not booked any tickets yet. Browse movies to get started!</p>
+  {% endif %}
+</div>
+{% endblock %}

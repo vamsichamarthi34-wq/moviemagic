@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600">
+  <defs>
+    <linearGradient id="sky9" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#07090f"/>
+      <stop offset="55%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#7f1d1d"/>
+    </linearGradient>
+    <linearGradient id="scrim9" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#05060b" stop-opacity="0"/>
+      <stop offset="65%" stop-color="#05060b" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#05060b" stop-opacity="0.96"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="600" fill="url(#sky9)"/>
+  
+      <circle cx="200" cy="185" r="98" fill="#dc2626" opacity="0.2"/>
+      <!-- Tactical Mask Silhouette & Crosshair -->
+      <circle cx="200" cy="185" r="78" fill="none" stroke="#f5c518" stroke-width="1.5" stroke-dasharray="8 6"/>
+      <path d="M150 335 L168 225 L232 225 L250 335 Z" fill="#040509"/>
+      <path d="M168 175 Q200 130 232 175 L224 220 Q200 232 176 220 Z" fill="#090c14" stroke="#94a3b8" stroke-width="2"/>
+      <polygon points="182,178 195,184 182,190" fill="#ef4444"/>
+      <polygon points="218,178 205,184 218,190" fill="#ef4444"/>
+    
+  <rect width="400" height="600" fill="url(#scrim9)"/>
+  <rect x="14" y="14" width="372" height="572" rx="16" fill="none" stroke="#f5c518" stroke-opacity="0.35" stroke-width="1.5"/>
+  <text x="200" y="42" text-anchor="middle" fill="#f5c518" font-family="Arial,sans-serif" font-size="11" font-weight="bold" letter-spacing="3">LOKESH CINEMATIC UNIVERSE</text>
+  <text x="200" y="428" text-anchor="middle" fill="#ffffff" font-family="Georgia,serif" font-size="36" font-weight="bold" letter-spacing="2">VIKRAM</text>
+  <text x="200" y="464" text-anchor="middle" fill="#f5c518" font-family="Arial,sans-serif" font-size="20" font-weight="bold" letter-spacing="3">ONCE UPON A TIME</text>
+  <text x="200" y="504" text-anchor="middle" fill="#cbd5e1" font-family="Arial,sans-serif" font-size="9.5" letter-spacing="1.4">KAMAL HAASAN • VIJAY SETHUPATHI • FAHADH FAASIL</text>
+  <rect x="86" y="528" width="228" height="26" rx="13" fill="rgba(0,0,0,0.65)" stroke="#f5c518" stroke-opacity="0.55"/>
+  <text x="200" y="545" text-anchor="middle" fill="#f8fafc" font-family="Arial,sans-serif" font-size="10.5" font-weight="bold" letter-spacing="1.5">TAMIL ACTION • DOLBY ATMOS</text>
+</svg>

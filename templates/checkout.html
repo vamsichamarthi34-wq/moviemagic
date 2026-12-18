@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block title %}Review & Demo Checkout — {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="mm-surface-gold p-4 p-lg-5">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+          <span class="badge bg-danger mb-2">Step 3 of 3: Booking Review</span>
+          <h1 class="h3 fw-bold text-white mb-0">Confirm Your Movie Magic Tickets</h1>
+        </div>
+        <a href="{{ url_for('bookings.seat_selection', show_id=show.show_id) }}" class="btn btn-sm btn-mm-outline">
+          <i class="fa-solid fa-pen me-1"></i>Change Seats
+        </a>
+      </div>
+
+      <!-- Academic Demo Payment Notice -->
+      <div class="alert alert-warning bg-warning bg-opacity-10 border border-warning text-warning mb-4">
+        <div class="d-flex align-items-start gap-2">
+          <i class="fa-solid fa-flask mt-1"></i>
+          <div>
+            <strong>Academic Demo Payment Flow:</strong> This is an educational capstone demonstration. No real payment gateway is charged and no real card data is stored.
+          </div>
+        </div>
+      </div>
+
+      <!-- Movie & Show Info -->
+      <div class="mm-surface p-3 mb-4">
+        <div class="row g-3 align-items-center">
+          <div class="col-sm-3 text-center">
+            <img src="{{ movie.poster_url }}" alt="{{ movie.title }}" class="rounded-3 img-fluid" style="max-height: 130px;">
+          </div>
+          <div class="col-sm-9">
+            <h4 class="fw-bold text-white mb-1">{{ movie.title }}</h4>
+            <p class="small text-warning mb-1">{{ cinema.cinema_name }} — {{ cinema.city }}</p>
+            <p class="small text-secondary mb-2">{{ show.show_date }} at {{ show.show_time }} • {{ show.screen_name }}</p>
+            <div>
+              <span class="small text-secondary me-2">Selected Seats:</span>
+              {% for s in selected_seats %}
+                <span class="badge bg-warning text-dark me-1">{{ s }}</span>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Price Breakdown -->
+      <div class="mm-surface p-3 mb-4">
+        <h6 class="text-warning text-uppercase small fw-bold mb-3">Server-Verified Price Breakdown</h6>
+        {% for tier, count in category_counts.items() %}
+          {% if count > 0 %}
+            <div class="d-flex justify-content-between small mb-2">
+              <span class="text-light">{{ tier }} Seat × {{ count }} ({{ currency }}{{ '%.2f'|format(pricing[tier]) }} each)</span>
+              <span class="text-light fw-semibold">{{ currency }}{{ '%.2f'|format(count * pricing[tier]) }}</span>
+            </div>
+          {% endif %}
+        {% endfor %}
+        <div class="d-flex justify-content-between small mb-2 text-secondary">
+          <span>Booking Convenience Fee</span>
+          <span>{{ currency }}0.00 (Waived)</span>
+        </div>
+        <hr class="border-secondary opacity-25">
+        <div class="d-flex justify-content-between align-items-center">
+          <span class="fw-bold text-white fs-5">Total Payable (Demo)</span>
+          <span class="fw-bold text-warning fs-3">{{ currency }}{{ '%.2f'|format(total_amount) }}</span>
+        </div>
+      </div>
+
+      <!-- Demo Payment Form -->
+      <form action="{{ url_for('bookings.confirm_booking') }}" method="POST">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="show_id" value="{{ show.show_id }}">
+        <input type="hidden" name="selected_seats" value="{{ selected_seats_csv }}">
+
+        <div class="mb-4">
+          <label class="form-label small text-warning fw-semibold">Select Demo Payment Method</label>
+          <div class="row g-2">
+            <div class="col-md-4">
+              <input type="radio" class="btn-check" name="payment_method" id="pay-card" value="Demo Card" checked>
+              <label class="btn btn-mm-outline w-100 py-2" for="pay-card">
+                <i class="fa-regular fa-credit-card me-1"></i>Demo Card
+              </label>
+            </div>
+            <div class="col-md-4">
+              <input type="radio" class="btn-check" name="payment_method" id="pay-upi" value="Demo UPI">
+              <label class="btn btn-mm-outline w-100 py-2" for="pay-upi">
+                <i class="fa-solid fa-mobile-screen me-1"></i>Demo UPI
+              </label>
+            </div>
+            <div class="col-md-4">
+              <input type="radio" class="btn-check" name="payment_method" id="pay-wallet" value="Demo Wallet">
+              <label class="btn btn-mm-outline w-100 py-2" for="pay-wallet">
+                <i class="fa-solid fa-wallet me-1"></i>Demo Wallet
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-mm-red btn-lg w-100 py-3">
+          <i class="fa-solid fa-lock me-2"></i>Confirm Demo Booking ({{ currency }}{{ '%.2f'|format(total_amount) }})
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

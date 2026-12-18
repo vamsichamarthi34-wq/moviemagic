@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+
+{% block title %}Cinemas & Show Selection — {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+  <h1 class="h2 fw-bold mb-1"><span class="mm-section-accent me-2 align-middle"></span>Cinemas &amp; Showtimes</h1>
+  <p class="text-secondary mb-0">Choose your city, multiplex poster, movie, date, and showtime.</p>
+</div>
+
+<!-- Seat Tier Pricing Overview -->
+<div class="row g-3 mb-4">
+  <div class="col-md-4">
+    <div class="mm-surface p-3 d-flex justify-content-between align-items-center">
+      <div>
+        <span class="badge bg-secondary mb-1">Silver Tier (Rows A–C)</span>
+        <div class="small text-secondary">Classic front-row immersion</div>
+      </div>
+      <div class="fs-5 fw-bold text-white">{{ currency }}{{ '%.2f'|format(default_pricing['Silver']) }}</div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="mm-surface p-3 d-flex justify-content-between align-items-center border border-warning border-opacity-25">
+      <div>
+        <span class="badge bg-warning text-dark mb-1">Gold Tier (Rows D–F)</span>
+        <div class="small text-secondary">Optimal eye-level center view</div>
+      </div>
+      <div class="fs-5 fw-bold text-warning">{{ currency }}{{ '%.2f'|format(default_pricing['Gold']) }}</div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="mm-surface p-3 d-flex justify-content-between align-items-center border border-danger border-opacity-25">
+      <div>
+        <span class="badge bg-danger mb-1">Platinum Tier (Rows G–H)</span>
+        <div class="small text-secondary">Luxury balcony recliners</div>
+      </div>
+      <div class="fs-5 fw-bold text-danger">{{ currency }}{{ '%.2f'|format(default_pricing['Platinum']) }}</div>
+    </div>
+  </div>
+</div>
+
+<!-- Selection Filters -->
+<div class="mm-search-bar mb-4">
+  <form action="{{ url_for('main.cinemas') }}" method="GET" class="row g-3 align-items-end">
+    <div class="col-md-3">
+      <label class="form-label small text-warning">1. City</label>
+      <select name="city" class="form-select mm-input" onchange="this.form.submit()">
+        <option value="">All Cities</option>
+        {% for c in cities %}
+          <option value="{{ c }}" {% if selected_city == c %}selected{% endif %}>{{ c }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-3">
+      <label class="form-label small text-warning">2. Cinema</label>
+      <select name="cinema_id" class="form-select mm-input">
+        <option value="">All Cinemas</option>
+        {% for cin in cinemas %}
+          <option value="{{ cin.cinema_id }}" {% if selected_cinema_id == cin.cinema_id %}selected{% endif %}>
+            {{ cin.cinema_name }} ({{ cin.city }})
+          </option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-3">
+      <label class="form-label small text-warning">3. Movie</label>
+      <select name="movie_id" class="form-select mm-input">
+        <option value="">All Now Showing Movies</option>
+        {% for m in all_movies %}
+          <option value="{{ m.movie_id }}" {% if selected_movie_id == m.movie_id %}selected{% endif %}>{{ m.title }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-2">
+      <label class="form-label small text-warning">4. Date</label>
+      <select name="date" class="form-select mm-input">
+        <option value="">All Dates</option>
+        {% for d in available_dates %}
+          <option value="{{ d }}" {% if selected_date == d %}selected{% endif %}>{{ d }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-1 d-grid">
+      <button type="submit" class="btn btn-mm-gold" title="Find Shows">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </button>
+    </div>
+  </form>
+</div>
+
+<!-- Showtime Results with Cinema & Movie Posters -->
+{% if schedule_cards %}
+  <div class="d-grid gap-4">
+    {% for card in schedule_cards %}
+    <div class="mm-surface p-4">
+      <div class="row g-3 align-items-center">
+        <div class="col-md-2 text-center">
+          <img src="{{ card.movie.poster_url }}" alt="{{ card.movie.title }}" class="rounded-3 img-fluid shadow" style="max-height: 165px;">
+        </div>
+        <div class="col-md-3 text-center">
+          <img src="{{ card.cinema.poster_url or '/static/images/cinemas/cinema_01.svg' }}" alt="{{ card.cinema.cinema_name }}" class="rounded-3 img-fluid border border-secondary border-opacity-25">
+        </div>
+        <div class="col-md-7">
+          <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
+            <div>
+              <h4 class="fw-bold text-white mb-1">{{ card.movie.title }}</h4>
+              <p class="small text-warning mb-1">
+                <i class="fa-solid fa-building me-1"></i>{{ card.cinema.cinema_name }} — {{ card.cinema.city }}
+              </p>
+              <p class="small text-secondary mb-0">{{ card.movie.genre }} • {{ card.movie.language }} • {{ card.movie.duration }}</p>
+            </div>
+            <a href="{{ url_for('movies.details', movie_id=card.movie.movie_id) }}" class="btn btn-sm btn-mm-outline">Movie Info</a>
+          </div>
+          <hr class="border-secondary opacity-25 my-3">
+          <div class="d-flex flex-wrap gap-2">
+            {% for show in card.shows %}
+            <a href="{{ url_for('bookings.seat_selection', show_id=show.show_id) }}" class="district-show-pill">
+              <span class="fw-bold text-success">{{ show.show_time }}</span>
+              <span class="small text-light opacity-75">{{ show.show_date }}</span>
+              <span class="small text-warning">{{ currency }}{{ '%.0f'|format(show.pricing['Silver']) }}+ • {{ show.available_seats }} seats</span>
+            </a>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="mm-surface p-5 text-center">
+    <i class="fa-solid fa-masks-theater fa-3x text-secondary mb-3"></i>
+    <h5 class="text-white">No matching showtimes found</h5>
+    <p class="text-secondary mb-3">Adjust your city, cinema, movie, or date filter to view schedules.</p>
+    <a href="{{ url_for('main.cinemas') }}" class="btn btn-mm-outline">Show All Schedules</a>
+  </div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600">
+  <defs>
+    <linearGradient id="sky5" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1a0c04"/>
+      <stop offset="55%" stop-color="#7c2d12"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <linearGradient id="scrim5" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#05060b" stop-opacity="0"/>
+      <stop offset="65%" stop-color="#05060b" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#05060b" stop-opacity="0.96"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="600" fill="url(#sky5)"/>
+  
+      <circle cx="289" cy="153" r="0.6" fill="#fde68a" opacity="0.25"/><circle cx="66" cy="242" r="1.2" fill="#fde68a" opacity="0.39"/><circle cx="203" cy="331" r="1.7999999999999998" fill="#fde68a" opacity="0.53"/><circle cx="340" cy="80" r="0.6" fill="#fde68a" opacity="0.67"/><circle cx="117" cy="169" r="1.2" fill="#fde68a" opacity="0.81"/><circle cx="254" cy="258" r="1.7999999999999998" fill="#fde68a" opacity="0.25"/><circle cx="31" cy="347" r="0.6" fill="#fde68a" opacity="0.39"/><circle cx="168" cy="96" r="1.2" fill="#fde68a" opacity="0.53"/><circle cx="305" cy="185" r="1.7999999999999998" fill="#fde68a" opacity="0.67"/><circle cx="82" cy="274" r="0.6" fill="#fde68a" opacity="0.81"/><circle cx="219" cy="23" r="1.2" fill="#fde68a" opacity="0.25"/><circle cx="356" cy="112" r="1.7999999999999998" fill="#fde68a" opacity="0.39"/><circle cx="133" cy="201" r="0.6" fill="#fde68a" opacity="0.53"/><circle cx="270" cy="290" r="1.2" fill="#fde68a" opacity="0.67"/><circle cx="47" cy="39" r="1.7999999999999998" fill="#fde68a" opacity="0.81"/><circle cx="184" cy="128" r="0.6" fill="#fde68a" opacity="0.25"/><circle cx="321" cy="217" r="1.2" fill="#fde68a" opacity="0.39"/><circle cx="98" cy="306" r="1.7999999999999998" fill="#fde68a" opacity="0.53"/><circle cx="235" cy="55" r="0.6" fill="#fde68a" opacity="0.67"/><circle cx="372" cy="144" r="1.2" fill="#fde68a" opacity="0.81"/><circle cx="149" cy="233" r="1.7999999999999998" fill="#fde68a" opacity="0.25"/><circle cx="286" cy="322" r="0.6" fill="#fde68a" opacity="0.39"/><circle cx="63" cy="71" r="1.2" fill="#fde68a" opacity="0.53"/><circle cx="200" cy="160" r="1.7999999999999998" fill="#fde68a" opacity="0.67"/><circle cx="337" cy="249" r="0.6" fill="#fde68a" opacity="0.81"/><circle cx="114" cy="338" r="1.2" fill="#fde68a" opacity="0.25"/><circle cx="251" cy="87" r="1.7999999999999998" fill="#fde68a" opacity="0.39"/><circle cx="28" cy="176" r="0.6" fill="#fde68a" opacity="0.53"/><circle cx="165" cy="265" r="1.2" fill="#fde68a" opacity="0.67"/><circle cx="302" cy="354" r="1.7999999999999998" fill="#fde68a" opacity="0.81"/><circle cx="79" cy="103" r="0.6" fill="#fde68a" opacity="0.25"/><circle cx="216" cy="192" r="1.2" fill="#fde68a" opacity="0.39"/><circle cx="353" cy="281" r="1.7999999999999998" fill="#fde68a" opacity="0.53"/><circle cx="130" cy="30" r="0.6" fill="#fde68a" opacity="0.67"/><circle cx="267" cy="119" r="1.2" fill="#fde68a" opacity="0.81"/>
+      <!-- Twin Moons of Arrakis -->
+      <circle cx="200" cy="155" r="78" fill="#f59e0b" opacity="0.25"/>
+      <circle cx="200" cy="155" r="64" fill="#fbbf24" opacity="0.35" stroke="#fde047" stroke-width="1.5"/>
+      <circle cx="290" cy="105" r="22" fill="#fed7aa" opacity="0.35"/>
+      <!-- Desert Dunes & Fremen Silhouette -->
+      <path d="M0 285 Q120 225 235 275 T400 245 L400 380 L0 380 Z" fill="#451a03"/>
+      <path d="M0 315 Q160 270 310 315 T400 295 L400 380 L0 380 Z" fill="#1c0b02"/>
+      <path d="M193 272 L200 232 L207 272 Z" fill="#090402"/>
+      <circle cx="200" cy="227" r="4" fill="#38bdf8"/>
+    
+  <rect width="400" height="600" fill="url(#scrim5)"/>
+  <rect x="14" y="14" width="372" height="572" rx="16" fill="none" stroke="#fde047" stroke-opacity="0.35" stroke-width="1.5"/>
+  <text x="200" y="42" text-anchor="middle" fill="#fde047" font-family="Arial,sans-serif" font-size="11" font-weight="bold" letter-spacing="3">FROM DIRECTOR DENIS VILLENEUVE</text>
+  <text x="200" y="428" text-anchor="middle" fill="#ffffff" font-family="Georgia,serif" font-size="36" font-weight="bold" letter-spacing="2">DUNE:</text>
+  <text x="200" y="464" text-anchor="middle" fill="#fde047" font-family="Arial,sans-serif" font-size="20" font-weight="bold" letter-spacing="3">MESSIAH</text>
+  <text x="200" y="504" text-anchor="middle" fill="#cbd5e1" font-family="Arial,sans-serif" font-size="9.5" letter-spacing="1.4">CHALAMET • ZENDAYA • PUGH • BARDEM</text>
+  <rect x="86" y="528" width="228" height="26" rx="13" fill="rgba(0,0,0,0.65)" stroke="#fde047" stroke-opacity="0.55"/>
+  <text x="200" y="545" text-anchor="middle" fill="#f8fafc" font-family="Arial,sans-serif" font-size="10.5" font-weight="bold" letter-spacing="1.5">COMING SOON • FILMED FOR IMAX</text>
+</svg>

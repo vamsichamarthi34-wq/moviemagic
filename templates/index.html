@@ -1,0 +1,271 @@
+{% extends "base.html" %}
+{% from "macros.html" import movie_card %}
+
+{% block title %}{{ app_name }} — District Cinema Experience{% endblock %}
+
+{% block content %}
+<!-- District-Style Spotlight Hero Carousel -->
+{% if featured_movies %}
+<section class="district-hero p-4 p-lg-5 mb-4">
+  <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-inner">
+      {% for hero in featured_movies %}
+      <div class="carousel-item {% if loop.first %}active{% endif %}">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-7">
+            <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+              <span class="badge rounded-pill bg-danger px-3 py-2 text-uppercase">
+                <i class="fa-solid fa-fire me-1"></i>In The Spotlight
+              </span>
+              {% if hero.industry %}
+                <span class="badge rounded-pill bg-dark border border-secondary text-warning px-3 py-2">{{ hero.industry }}</span>
+              {% endif %}
+              {% if hero.formats %}
+                <span class="badge rounded-pill bg-dark border border-secondary text-light px-3 py-2">{{ hero.formats.split(',')[0] }}</span>
+              {% endif %}
+            </div>
+            <h1 class="display-5 fw-bold text-white mb-2">{{ hero.title }}</h1>
+            <p class="text-warning fw-semibold mb-3">
+              {{ hero.certification or 'UA' }} &nbsp;•&nbsp; {{ hero.genre }} &nbsp;•&nbsp; {{ hero.language }} &nbsp;•&nbsp; {{ hero.duration }} &nbsp;•&nbsp;
+              <i class="fa-solid fa-star"></i> {{ hero.rating }}/10
+            </p>
+            <p class="text-light opacity-75 mb-4">{{ hero.description[:210] }}{% if hero.description|length > 210 %}...{% endif %}</p>
+            <div class="d-flex flex-wrap gap-3">
+              <a href="{{ url_for('movies.details', movie_id=hero.movie_id) }}" class="btn btn-mm-red btn-lg px-4">
+                <i class="fa-solid fa-ticket me-2"></i>Book Tickets
+              </a>
+              <a href="{{ url_for('main.cinemas', movie_id=hero.movie_id) }}" class="btn btn-mm-outline btn-lg px-4">
+                <i class="fa-solid fa-clapperboard me-2"></i>Showtimes
+              </a>
+            </div>
+          </div>
+          <div class="col-lg-5 text-center">
+            <img src="{{ hero.poster_url }}" alt="{{ hero.title }}" class="district-hero-poster" style="max-width: 270px;">
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    {% if featured_movies|length > 1 %}
+    <div class="d-flex justify-content-between align-items-center mt-4 pt-2 border-top border-secondary border-opacity-25">
+      <div class="d-flex gap-2">
+        {% for hero in featured_movies %}
+        <button type="button"
+                data-bs-target="#heroCarousel"
+                data-bs-slide-to="{{ loop.index0 }}"
+                class="district-thumb-btn {% if loop.first %}active{% endif %}"
+                aria-label="Spotlight {{ hero.title }}">
+          <img src="{{ hero.poster_url }}" alt="{{ hero.title }}">
+        </button>
+        {% endfor %}
+      </div>
+      <div class="d-flex gap-2">
+        <button class="btn btn-sm btn-mm-outline rounded-circle" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev" aria-label="Previous">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <button class="btn btn-sm btn-mm-outline rounded-circle" type="button" data-bs-target="#heroCarousel" data-bs-slide="next" aria-label="Next">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endif %}
+
+<!-- District Quick Filter Pills -->
+<section class="mb-3">
+  <div class="district-pill-bar">
+    <a href="{{ url_for('movies.catalog') }}" class="district-chip active">All Movies</a>
+    <a href="{{ url_for('movies.catalog', industry='Marvel') }}" class="district-chip"><i class="fa-solid fa-bolt text-warning me-1"></i>Marvel Universe</a>
+    <a href="{{ url_for('movies.catalog', industry='Hollywood') }}" class="district-chip">Avatar &amp; Hollywood</a>
+    <a href="{{ url_for('movies.catalog', industry='Indian') }}" class="district-chip">Indian Blockbusters</a>
+    <a href="{{ url_for('movies.catalog', language='Telugu') }}" class="district-chip">Telugu</a>
+    <a href="{{ url_for('movies.catalog', language='Hindi') }}" class="district-chip">Hindi</a>
+    <a href="{{ url_for('movies.catalog', language='Tamil') }}" class="district-chip">Tamil</a>
+    <a href="{{ url_for('movies.catalog', language='Kannada') }}" class="district-chip">Kannada</a>
+    <a href="{{ url_for('movies.catalog', language='Malayalam') }}" class="district-chip">Malayalam</a>
+    <a href="{{ url_for('movies.catalog', format='IMAX') }}" class="district-chip">IMAX 3D</a>
+    <a href="{{ url_for('movies.catalog', format='4DX') }}" class="district-chip">4DX</a>
+  </div>
+</section>
+
+<!-- Quick Search Bar -->
+<section class="mm-search-bar mb-5">
+  <form action="{{ url_for('movies.catalog') }}" method="GET" class="row g-3 align-items-end">
+    <div class="col-md-4">
+      <label for="search-title" class="form-label small text-warning fw-semibold">Search Movies, Actors, Marvel, Avatar...</label>
+      <input id="search-title" type="text" name="q" class="form-control mm-input" placeholder="e.g. Avatar, Avengers, Pushpa 2, Kalki...">
+    </div>
+    <div class="col-md-3">
+      <label for="search-city" class="form-label small text-warning fw-semibold">City</label>
+      <select id="search-city" name="city" class="form-select mm-input">
+        <option value="">All Cities</option>
+        {% for city in cities %}
+          <option value="{{ city }}">{{ city }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-3">
+      <label for="search-genre" class="form-label small text-warning fw-semibold">Genre</label>
+      <select id="search-genre" name="genre" class="form-select mm-input">
+        <option value="">All Genres</option>
+        {% for genre in genres %}
+          <option value="{{ genre }}">{{ genre }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-2 d-grid">
+      <button type="submit" class="btn btn-mm-gold py-2">
+        <i class="fa-solid fa-magnifying-glass me-1"></i>Search
+      </button>
+    </div>
+  </form>
+</section>
+
+<!-- Hollywood, Avatar & Marvel Blockbusters -->
+{% if hollywood_marvel %}
+<section class="mb-5">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mm-section-title mb-0"><span class="mm-section-accent"></span>Avatar, Marvel &amp; Hollywood Hits</h2>
+    <a href="{{ url_for('movies.catalog', industry='Hollywood') }}" class="btn btn-sm btn-mm-outline rounded-pill px-3">See All</a>
+  </div>
+  <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+    {% for movie in hollywood_marvel[:4] %}
+      <div class="col">{{ movie_card(movie) }}</div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<!-- Indian Cinema Blockbusters -->
+{% if indian_movies %}
+<section class="mb-5">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mm-section-title mb-0"><span class="mm-section-accent"></span>Indian Cinema — Pan-India &amp; Regional</h2>
+    <a href="{{ url_for('movies.catalog', industry='Indian') }}" class="btn btn-sm btn-mm-outline rounded-pill px-3">See All</a>
+  </div>
+  <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+    {% for movie in indian_movies[:8] %}
+      <div class="col">{{ movie_card(movie) }}</div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<!-- Iconic Cinemas With Cinema Posters -->
+{% if cinemas %}
+<section class="mb-5">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mm-section-title mb-0"><span class="mm-section-accent"></span>Iconic Cinemas &amp; Experiences</h2>
+    <a href="{{ url_for('main.cinemas') }}" class="btn btn-sm btn-mm-outline rounded-pill px-3">All Cinemas</a>
+  </div>
+  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+    {% for c in cinemas[:6] %}
+    <div class="col">
+      <div class="district-cinema-card">
+        <div class="district-cinema-poster">
+          <img src="{{ c.poster_url or '/static/images/cinemas/cinema_01.svg' }}" alt="{{ c.cinema_name }} poster" loading="lazy">
+          <span class="mm-status-badge mm-status-now">{{ c.city }}</span>
+        </div>
+        <div class="p-3 d-flex flex-column flex-grow-1">
+          <h5 class="fw-bold text-white mb-1">{{ c.cinema_name }}</h5>
+          <p class="small text-secondary mb-2">{{ c.address }}</p>
+          <p class="small text-warning mb-3"><i class="fa-solid fa-sparkles me-1"></i>{{ c.amenities }}</p>
+          <div class="mt-auto">
+            <a href="{{ url_for('main.cinemas', cinema_id=c.cinema_id) }}" class="btn btn-sm btn-mm-outline w-100">
+              View Showtimes <i class="fa-solid fa-arrow-right ms-1"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<!-- Now Showing -->
+<section class="mb-5">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mm-section-title mb-0"><span class="mm-section-accent"></span>Now Showing</h2>
+    <a href="{{ url_for('movies.catalog', status='now_showing') }}" class="btn btn-sm btn-mm-outline rounded-pill px-3">View All</a>
+  </div>
+  <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+    {% for movie in now_showing[:8] %}
+      <div class="col">{{ movie_card(movie) }}</div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- Trending Movies -->
+{% if trending %}
+<section class="mb-5">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mm-section-title mb-0"><span class="mm-section-accent"></span>Trending Movies</h2>
+    <span class="badge bg-danger bg-opacity-25 text-danger border border-danger rounded-pill px-3 py-2">Box Office Hot</span>
+  </div>
+  <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+    {% for movie in trending[:4] %}
+      <div class="col">{{ movie_card(movie) }}</div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<!-- Recommended Movies -->
+{% if recommended %}
+<section class="mb-5">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mm-section-title mb-0"><span class="mm-section-accent"></span>Recommended For You</h2>
+    <a href="{{ url_for('movies.catalog') }}" class="btn btn-sm btn-mm-outline rounded-pill px-3">Explore Catalog</a>
+  </div>
+  <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+    {% for movie in recommended[:4] %}
+      <div class="col">{{ movie_card(movie) }}</div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<!-- Coming Soon -->
+{% if coming_soon %}
+<section class="mb-5">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mm-section-title mb-0"><span class="mm-section-accent"></span>Coming Soon</h2>
+    <a href="{{ url_for('movies.catalog', status='coming_soon') }}" class="btn btn-sm btn-mm-outline rounded-pill px-3">See Upcoming</a>
+  </div>
+  <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+    {% for movie in coming_soon[:4] %}
+      <div class="col">{{ movie_card(movie) }}</div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<!-- Special Offers -->
+<section class="mb-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mm-section-title mb-0"><span class="mm-section-accent"></span>Special Offers</h2>
+    <span class="small text-secondary">Academic Demo Promotions</span>
+  </div>
+  <div class="row g-4">
+    {% for offer in offers %}
+    <div class="col-md-4">
+      <div class="mm-offer-card d-flex flex-column">
+        <span class="badge bg-warning text-dark align-self-start mb-2">{{ offer.badge }}</span>
+        <h5 class="fw-bold text-white mb-2">{{ offer.title }}</h5>
+        <p class="small text-secondary mb-3 flex-grow-1">{{ offer.desc }}</p>
+        <div class="d-flex justify-content-between align-items-center pt-2 border-top border-secondary border-opacity-25">
+          <code class="text-warning fw-bold fs-6">{{ offer.code }}</code>
+          <button type="button" class="btn btn-sm btn-mm-outline" data-copy-code="{{ offer.code }}">
+            <i class="fa-regular fa-copy me-1"></i>Copy Code
+          </button>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

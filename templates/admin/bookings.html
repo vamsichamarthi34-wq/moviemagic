@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}All Bookings — Admin — {{ app_name }}{% endblock %}
+
+{% block content %}
+{% include "admin/_nav.html" %}
+
+<div class="mm-surface p-4">
+  <h5 class="fw-bold text-white mb-3">All Customer Bookings ({{ bookings|length }})</h5>
+  {% if bookings %}
+    <div class="table-responsive">
+      <table class="table table-mm align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Booking ID</th>
+            <th>User</th>
+            <th>Movie &amp; Cinema</th>
+            <th>Showtime</th>
+            <th>Seats</th>
+            <th>Amount</th>
+            <th>Status</th>
+            <th>SNS</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for b in bookings %}
+          <tr>
+            <td class="fw-bold text-warning">{{ b.booking_id }}</td>
+            <td class="small">{{ b.user_name }}<div class="text-secondary">{{ b.user_email }}</div></td>
+            <td class="small">{{ b.movie_title }}<div class="text-secondary">{{ b.cinema_name }} ({{ b.city }})</div></td>
+            <td class="small">{{ b.show_date }} {{ b.show_time }}</td>
+            <td>{{ b.selected_seats|join(', ') }}</td>
+            <td class="text-warning fw-semibold">{{ currency }}{{ '%.2f'|format(b.total_amount) }}</td>
+            <td><span class="badge {% if b.booking_status == 'CONFIRMED' %}bg-success{% else %}bg-secondary{% endif %}">{{ b.booking_status }}</span></td>
+            <td class="small">
+              {% if b.sns_notified %}
+                <span class="badge bg-success">Sent</span>
+              {% else %}
+                <span class="badge bg-dark border border-secondary text-secondary">{{ b.sns_status|default('local') }}</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p class="text-secondary mb-0">No bookings exist yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

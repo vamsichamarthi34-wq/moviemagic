@@ -1,0 +1,49 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "MovieMagicDynamoDBLeastPrivilege",
+      "Effect": "Allow",
+      "Action": [
+        "dynamodb:GetItem",
+        "dynamodb:PutItem",
+        "dynamodb:UpdateItem",
+        "dynamodb:DeleteItem",
+        "dynamodb:Query",
+        "dynamodb:BatchGetItem",
+        "dynamodb:ConditionCheckItem"
+      ],
+      "Resource": [
+        "arn:aws:dynamodb:YOUR_AWS_REGION:YOUR_ACCOUNT_ID:table/MovieMagic_Users",
+        "arn:aws:dynamodb:YOUR_AWS_REGION:YOUR_ACCOUNT_ID:table/MovieMagic_Users/index/*",
+        "arn:aws:dynamodb:YOUR_AWS_REGION:YOUR_ACCOUNT_ID:table/MovieMagic_Movies",
+        "arn:aws:dynamodb:YOUR_AWS_REGION:YOUR_ACCOUNT_ID:table/MovieMagic_Movies/index/*",
+        "arn:aws:dynamodb:YOUR_AWS_REGION:YOUR_ACCOUNT_ID:table/MovieMagic_Cinemas",
+        "arn:aws:dynamodb:YOUR_AWS_REGION:YOUR_ACCOUNT_ID:table/MovieMagic_Cinemas/index/*",
+        "arn:aws:dynamodb:YOUR_AWS_REGION:YOUR_ACCOUNT_ID:table/MovieMagic_Shows",
+        "arn:aws:dynamodb:YOUR_AWS_REGION:YOUR_ACCOUNT_ID:table/MovieMagic_Shows/index/*",
+        "arn:aws:dynamodb:YOUR_AWS_REGION:YOUR_ACCOUNT_ID:table/MovieMagic_Bookings",
+        "arn:aws:dynamodb:YOUR_AWS_REGION:YOUR_ACCOUNT_ID:table/MovieMagic_Bookings/index/*"
+      ]
+    },
+    {
+      "Sid": "MovieMagicSNSPublishOnly",
+      "Effect": "Allow",
+      "Action": [
+        "sns:Publish"
+      ],
+      "Resource": "arn:aws:sns:YOUR_AWS_REGION:YOUR_ACCOUNT_ID:MovieMagicBookingNotifications"
+    },
+    {
+      "Sid": "MovieMagicCloudWatchLogs",
+      "Effect": "Allow",
+      "Action": [
+        "logs:CreateLogGroup",
+        "logs:CreateLogStream",
+        "logs:PutLogEvents",
+        "logs:DescribeLogStreams"
+      ],
+      "Resource": "arn:aws:logs:YOUR_AWS_REGION:YOUR_ACCOUNT_ID:log-group:/aws/ec2/movie-magic:*"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{% macro movie_card(movie) %}
+<div class="mm-movie-card mm-animate-in">
+  <a href="{{ url_for('movies.details', movie_id=movie.movie_id) }}" class="mm-poster-wrap d-block">
+    <img src="{{ movie.poster_url }}" alt="{{ movie.title }} poster" loading="lazy">
+    <span class="mm-status-badge {% if movie.status == 'now_showing' %}mm-status-now{% else %}mm-status-soon{% endif %}">
+      {% if movie.status == 'now_showing' %}{{ movie.industry or 'Now Showing' }}{% else %}Coming Soon{% endif %}
+    </span>
+    <span class="mm-rating-badge">
+      <i class="fa-solid fa-star me-1"></i>{{ movie.rating }}/10
+    </span>
+    {% if movie.formats %}
+      <span class="district-format-chip">{{ movie.formats.split(',')[0] }}</span>
+    {% endif %}
+  </a>
+  <div class="p-3 d-flex flex-column flex-grow-1">
+    <h5 class="fw-bold mb-1 text-white text-truncate" title="{{ movie.title }}">{{ movie.title }}</h5>
+    <p class="small text-secondary mb-2 text-truncate">
+      <span class="text-warning fw-semibold">{{ movie.certification or 'UA' }}</span> • {{ movie.language }} • {{ movie.duration }}
+    </p>
+    <p class="small text-secondary mb-3 text-truncate">{{ movie.genre }} • {{ movie.release_date }}</p>
+    <div class="mt-auto">
+      {% if movie.status == 'now_showing' %}
+        <a href="{{ url_for('movies.details', movie_id=movie.movie_id) }}" class="btn btn-mm-red btn-sm w-100">
+          <i class="fa-solid fa-ticket me-1"></i>Book Tickets
+        </a>
+      {% else %}
+        <a href="{{ url_for('movies.details', movie_id=movie.movie_id) }}" class="btn btn-mm-outline btn-sm w-100">
+          <i class="fa-regular fa-bell me-1"></i>View Details
+        </a>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endmacro %}

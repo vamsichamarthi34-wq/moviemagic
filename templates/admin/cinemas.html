@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Manage Cinemas — Admin — {{ app_name }}{% endblock %}
+
+{% block content %}
+{% include "admin/_nav.html" %}
+
+<div class="row g-4">
+  <div class="col-lg-4">
+    <div class="mm-surface-gold p-4">
+      <h5 class="fw-bold text-white mb-3"><i class="fa-solid fa-plus text-warning me-2"></i>Add Cinema</h5>
+      <form action="{{ url_for('admin.manage_cinemas') }}" method="POST">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="mb-3">
+          <label class="form-label small text-warning">Cinema Name *</label>
+          <input type="text" name="cinema_name" class="form-control mm-input" placeholder="PVR ICON Hyderabad" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label small text-warning">City *</label>
+          <input type="text" name="city" class="form-control mm-input" placeholder="Hyderabad" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label small text-warning">Address *</label>
+          <input type="text" name="address" class="form-control mm-input" placeholder="Hitec City, Hyderabad" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label small text-warning">Amenities</label>
+          <input type="text" name="amenities" class="form-control mm-input" value="Dolby Atmos, 4K Laser, Recliner Lounge">
+        </div>
+        <div class="mb-3">
+          <label class="form-label small text-warning">Cinema Poster URL</label>
+          <input type="text" name="poster_url" class="form-control mm-input" value="/static/images/cinemas/cinema_01.svg">
+        </div>
+        <button type="submit" class="btn btn-mm-red w-100">Add Cinema</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="col-lg-8">
+    <div class="mm-surface p-4">
+      <h5 class="fw-bold text-white mb-3">Partner Cinemas ({{ cinemas|length }})</h5>
+      <div class="table-responsive">
+        <table class="table table-mm align-middle mb-0">
+          <thead>
+            <tr>
+              <th>Cinema Name</th>
+              <th>City</th>
+              <th>Address</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for c in cinemas %}
+            <tr>
+              <td>
+                <div class="d-flex align-items-center gap-2">
+                  <img src="{{ c.poster_url or '/static/images/cinemas/cinema_01.svg' }}" alt="{{ c.cinema_name }}" class="rounded" width="56" height="32" style="object-fit: cover;">
+                  <div>
+                    <div class="fw-bold text-white">{{ c.cinema_name }}</div>
+                    <div class="small text-secondary">{{ c.amenities }}</div>
+                  </div>
+                </div>
+              </td>
+              <td><span class="badge bg-dark border border-warning text-warning">{{ c.city }}</span></td>
+              <td class="small text-secondary">{{ c.address }}</td>
+              <td>
+                <form action="{{ url_for('admin.delete_cinema', cinema_id=c.cinema_id) }}" method="POST" onsubmit="return confirm('Remove {{ c.cinema_name }}?');">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                  <button type="submit" class="btn btn-sm btn-outline-danger">Remove</button>
+                </form>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}About Us — {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="mm-surface-gold p-4 p-lg-5 mb-4">
+  <span class="badge bg-danger mb-2">Cloud Computing Capstone Project</span>
+  <h1 class="display-6 fw-bold text-white mb-2">About {{ app_name }}</h1>
+  <p class="lead text-warning mb-3">"{{ app_tagline }}"</p>
+  <p class="text-light opacity-75">
+    Movie Magic is a cloud-native smart movie ticket booking platform engineered to demonstrate scalable web architecture using Python Flask, Amazon EC2, Amazon DynamoDB (with GSI queries and atomic conditional transactions), Amazon SNS, AWS IAM least-privilege roles, Gunicorn, Nginx, and Amazon CloudWatch.
+  </p>
+</div>
+
+<div class="row g-4">
+  <div class="col-md-4">
+    <div class="mm-surface p-4 h-100">
+      <i class="fa-solid fa-database fa-2x text-warning mb-3"></i>
+      <h5 class="fw-bold text-white">Amazon DynamoDB</h5>
+      <p class="small text-secondary mb-0">Sub-millisecond queries via Global Secondary Indexes and atomic <code>TransactWriteItems</code> preventing concurrent double-booking of cinema seats.</p>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="mm-surface p-4 h-100">
+      <i class="fa-solid fa-bell fa-2x text-danger mb-3"></i>
+      <h5 class="fw-bold text-white">Amazon SNS</h5>
+      <p class="small text-secondary mb-0">Asynchronous booking confirmation and cancellation alerts dispatched to subscribers without blocking ticket integrity if a delivery fails.</p>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="mm-surface p-4 h-100">
+      <i class="fa-solid fa-shield-halved fa-2x text-success mb-3"></i>
+      <h5 class="fw-bold text-white">AWS IAM &amp; EC2</h5>
+      <p class="small text-secondary mb-0">Hosted behind Nginx and Gunicorn on Ubuntu EC2 with an attached least-privilege IAM Instance Profile—zero hardcoded AWS access keys.</p>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}Create Account — {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center py-2">
+  <div class="col-md-7 col-lg-6">
+    <div class="mm-surface-gold p-4 p-lg-5">
+      <div class="text-center mb-4">
+        <img src="{{ url_for('static', filename='images/logo.svg') }}" alt="Logo" width="48" height="48" class="mb-2">
+        <h1 class="h3 fw-bold text-white mb-1">Join {{ app_name }}</h1>
+        <p class="small text-secondary mb-0">Create your member account to book seats and receive booking alerts.</p>
+      </div>
+
+      <form action="{{ url_for('auth.register') }}" method="POST">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <div class="mb-3">
+          <label for="reg-name" class="form-label small text-warning">Full Name</label>
+          <input id="reg-name" type="text" name="name" value="{{ form_data.name }}" class="form-control mm-input" required minlength="2" maxlength="100" placeholder="Alex Mercer">
+        </div>
+
+        <div class="row g-3 mb-3">
+          <div class="col-md-6">
+            <label for="reg-email" class="form-label small text-warning">Email Address</label>
+            <input id="reg-email" type="email" name="email" value="{{ form_data.email }}" class="form-control mm-input" required placeholder="alex@example.com">
+          </div>
+          <div class="col-md-6">
+            <label for="reg-phone" class="form-label small text-warning">Phone Number</label>
+            <input id="reg-phone" type="tel" name="phone" value="{{ form_data.phone }}" class="form-control mm-input" required placeholder="+1 555 234 5678">
+          </div>
+        </div>
+
+        <div class="row g-3 mb-4">
+          <div class="col-md-6">
+            <label for="reg-password" class="form-label small text-warning">Password</label>
+            <div class="input-group">
+              <input id="reg-password" type="password" name="password" class="form-control mm-input" required minlength="8" placeholder="Min 8 chars, A-z, 0-9">
+              <button class="btn btn-mm-outline" type="button" data-toggle-password="reg-password" aria-label="Toggle password">
+                <i class="fa-regular fa-eye"></i>
+              </button>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <label for="reg-confirm" class="form-label small text-warning">Confirm Password</label>
+            <input id="reg-confirm" type="password" name="confirm_password" class="form-control mm-input" required minlength="8" placeholder="Re-enter password">
+          </div>
+        </div>
+
+        <p class="small text-secondary mb-3">
+          <i class="fa-solid fa-shield-halved text-success me-1"></i>
+          Password policy: at least 8 characters including uppercase, lowercase, and a number.
+        </p>
+
+        <button type="submit" class="btn btn-mm-red btn-lg w-100 mb-3">
+          <i class="fa-solid fa-user-plus me-2"></i>Create Account
+        </button>
+      </form>
+
+      <div class="text-center small text-secondary">
+        Already registered? <a href="{{ url_for('auth.login') }}" class="text-warning fw-semibold">Sign In</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

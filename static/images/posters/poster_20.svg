@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600">
+  <defs>
+    <linearGradient id="sky11" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#031510"/>
+      <stop offset="55%" stop-color="#0f766e"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="scrim11" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#05060b" stop-opacity="0"/>
+      <stop offset="65%" stop-color="#05060b" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#05060b" stop-opacity="0.96"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="600" fill="url(#sky11)"/>
+  
+      <!-- Misty Guna Cave Cliffs & Rescue Light Beam -->
+      <path d="M0 70 L130 140 L105 340 L0 340 Z" fill="#04100d"/>
+      <path d="M400 70 L270 140 L295 340 L400 340 Z" fill="#04100d"/>
+      <polygon points="200,45 145,335 255,335" fill="#5eead4" opacity="0.22"/>
+      <line x1="200" y1="45" x2="200" y2="275" stroke="#fde047" stroke-width="2.5" stroke-dasharray="5 3"/>
+      <circle cx="200" cy="245" r="14" fill="#06201a" stroke="#fde047" stroke-width="2"/>
+    
+  <rect width="400" height="600" fill="url(#scrim11)"/>
+  <rect x="14" y="14" width="372" height="572" rx="16" fill="none" stroke="#f5c518" stroke-opacity="0.35" stroke-width="1.5"/>
+  <text x="200" y="42" text-anchor="middle" fill="#f5c518" font-family="Arial,sans-serif" font-size="11" font-weight="bold" letter-spacing="3">PARAVA FILMS • BASED ON TRUE EVENTS</text>
+  <text x="200" y="428" text-anchor="middle" fill="#ffffff" font-family="Georgia,serif" font-size="36" font-weight="bold" letter-spacing="2">MANJUMMEL</text>
+  <text x="200" y="464" text-anchor="middle" fill="#f5c518" font-family="Arial,sans-serif" font-size="20" font-weight="bold" letter-spacing="3">BOYS</text>
+  <text x="200" y="504" text-anchor="middle" fill="#cbd5e1" font-family="Arial,sans-serif" font-size="9.5" letter-spacing="1.4">SOUBIN SHAHIR • SREENATH BHASI • BALU VARGHESE</text>
+  <rect x="86" y="528" width="228" height="26" rx="13" fill="rgba(0,0,0,0.65)" stroke="#f5c518" stroke-opacity="0.55"/>
+  <text x="200" y="545" text-anchor="middle" fill="#f8fafc" font-family="Arial,sans-serif" font-size="10.5" font-weight="bold" letter-spacing="1.5">MALAYALAM • DOLBY ATMOS</text>
+</svg>

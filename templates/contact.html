@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Contact Us — {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-5">
+    <div class="mm-surface-gold p-4 h-100">
+      <h1 class="h3 fw-bold text-white mb-3">Get in Touch</h1>
+      <p class="text-secondary mb-4">Have questions about showtimes, cinema partnerships, or this capstone deployment? Send us a message.</p>
+      <div class="d-grid gap-3 small">
+        <div><i class="fa-solid fa-location-dot text-danger me-2"></i>100 Cinema Boulevard, Cloud District</div>
+        <div><i class="fa-solid fa-envelope text-warning me-2"></i>support@moviemagic.demo</div>
+        <div><i class="fa-solid fa-phone text-success me-2"></i>+1 (800) 555-0199</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-7">
+    <div class="mm-surface p-4">
+      <form action="{{ url_for('main.contact') }}" method="POST">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="mb-3">
+          <label class="form-label small text-warning">Your Name</label>
+          <input type="text" name="name" class="form-control mm-input" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label small text-warning">Email Address</label>
+          <input type="email" name="email" class="form-control mm-input" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label small text-warning">Message</label>
+          <textarea name="message" rows="4" class="form-control mm-input" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-mm-red px-4">Send Message</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %}My Bookings — {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+  <div>
+    <h1 class="h2 fw-bold mb-1"><span class="mm-section-accent me-2 align-middle"></span>My Bookings</h1>
+    <p class="text-secondary mb-0">View your upcoming tickets, past bookings, and manage eligible cancellations.</p>
+  </div>
+  <a href="{{ url_for('movies.catalog') }}" class="btn btn-mm-red">
+    <i class="fa-solid fa-plus me-1"></i>Book New Ticket
+  </a>
+</div>
+
+<!-- Tabs -->
+<ul class="nav nav-pills gap-2 mb-4" id="bookingTabs" role="tablist">
+  <li class="nav-item" role="presentation">
+    <button class="btn btn-mm-gold active" data-bs-toggle="pill" data-bs-target="#tab-upcoming" type="button">
+      Upcoming ({{ upcoming|length }})
+    </button>
+  </li>
+  <li class="nav-item" role="presentation">
+    <button class="btn btn-mm-outline" data-bs-toggle="pill" data-bs-target="#tab-previous" type="button">
+      Previous ({{ previous|length }})
+    </button>
+  </li>
+  <li class="nav-item" role="presentation">
+    <button class="btn btn-mm-outline" data-bs-toggle="pill" data-bs-target="#tab-cancelled" type="button">
+      Cancelled ({{ cancelled|length }})
+    </button>
+  </li>
+</ul>
+
+<div class="tab-content">
+  {% for tab_id, items, empty_msg in [
+    ('tab-upcoming', upcoming, 'You have no upcoming bookings.'),
+    ('tab-previous', previous, 'No previous bookings yet.'),
+    ('tab-cancelled', cancelled, 'No cancelled bookings.')
+  ] %}
+  <div class="tab-pane fade {% if loop.first %}show active{% endif %}" id="{{ tab_id }}">
+    {% if items %}
+      <div class="row g-4">
+        {% for b in items %}
+        <div class="col-md-6">
+          <div class="mm-surface-gold p-4 h-100 d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <span class="badge bg-dark border border-warning text-warning">{{ b.booking_id }}</span>
+              <span class="badge {% if b.booking_status == 'CONFIRMED' %}bg-success{% else %}bg-secondary{% endif %}">
+                {{ b.booking_status }}
+              </span>
+            </div>
+            <h5 class="fw-bold text-white mb-1">{{ b.movie_title }}</h5>
+            <p class="small text-warning mb-2">{{ b.cinema_name }} ({{ b.city }})</p>
+            <div class="small text-secondary mb-2">
+              <i class="fa-regular fa-calendar me-1"></i>{{ b.show_date }} &nbsp;•&nbsp;
+              <i class="fa-regular fa-clock me-1"></i>{{ b.show_time }}
+            </div>
+            <div class="mb-3">
+              <span class="small text-secondary me-1">Seats:</span>
+              {% for seat in b.selected_seats %}
+                <span class="badge bg-warning text-dark me-1">{{ seat }}</span>
+              {% endfor %}
+            </div>
+            <div class="mt-auto d-flex justify-content-between align-items-center pt-3 border-top border-secondary border-opacity-25">
+              <div>
+                <div class="small text-secondary">Total Paid (Demo)</div>
+                <div class="fw-bold text-warning fs-5">{{ currency }}{{ '%.2f'|format(b.total_amount) }}</div>
+              </div>
+              <div class="d-flex gap-2">
+                <a href="{{ url_for('bookings.confirmation', booking_id=b.booking_id) }}" class="btn btn-sm btn-mm-outline">
+                  Ticket Details
+                </a>
+                {% if b.get('cancellable') %}
+                  <form action="{{ url_for('bookings.cancel_booking', booking_id=b.booking_id) }}" method="POST"
+                        onsubmit="return confirm('Cancel booking {{ b.booking_id }} and release seats?');">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit" class="btn btn-sm btn-outline-danger">Cancel</button>
+                  </form>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="mm-surface p-5 text-center">
+        <i class="fa-solid fa-ticket fa-2x text-secondary mb-3"></i>
+        <p class="text-secondary mb-3">{{ empty_msg }}</p>
+        <a href="{{ url_for('movies.catalog') }}" class="btn btn-mm-red btn-sm">Explore Movies</a>
+      </div>
+    {% endif %}
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

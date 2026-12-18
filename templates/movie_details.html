@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+
+{% block title %}{{ movie.title }} — {{ app_name }}{% endblock %}
+
+{% block content %}
+<!-- Movie Hero Card -->
+<div class="mm-surface-gold p-4 p-lg-5 mb-5">
+  <div class="row g-4 align-items-start">
+    <div class="col-md-4 col-lg-3 text-center">
+      <img src="{{ movie.poster_url }}" alt="{{ movie.title }}" class="img-fluid rounded-4 border border-warning border-opacity-25 shadow-lg">
+    </div>
+    <div class="col-md-8 col-lg-9">
+      <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+        <span class="badge {% if movie.status == 'now_showing' %}bg-danger{% else %}bg-warning text-dark{% endif %} text-uppercase px-3 py-2">
+          {% if movie.status == 'now_showing' %}Now Showing{% else %}Coming Soon{% endif %}
+        </span>
+        <span class="badge bg-dark border border-warning text-warning px-3 py-2">
+          <i class="fa-solid fa-star me-1"></i>{{ movie.rating }}/10
+        </span>
+        <span class="badge bg-dark border border-secondary text-light px-3 py-2">{{ movie.language }}</span>
+      </div>
+
+      <h1 class="display-6 fw-bold text-white mb-2">{{ movie.title }}</h1>
+      <p class="text-warning fw-semibold mb-3">
+        {{ movie.genre }} &nbsp;•&nbsp; <i class="fa-regular fa-clock me-1"></i>{{ movie.duration }} &nbsp;•&nbsp; Release: {{ movie.release_date }}
+      </p>
+
+      <h6 class="text-uppercase text-secondary small fw-bold mb-1">Synopsis</h6>
+      <p class="text-light opacity-90 mb-3">{{ movie.description }}</p>
+
+      <h6 class="text-uppercase text-secondary small fw-bold mb-1">Cast &amp; Crew</h6>
+      <p class="text-light opacity-75 mb-4">{{ movie.cast_crew or 'Information coming soon' }}</p>
+
+      <div class="d-flex flex-wrap gap-3">
+        {% if movie.trailer_url %}
+          <a href="{{ movie.trailer_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-mm-outline px-4">
+            <i class="fa-brands fa-youtube text-danger me-2"></i>Watch Official Trailer
+          </a>
+        {% endif %}
+        <a href="#showtimes-section" class="btn btn-mm-red px-4">
+          <i class="fa-solid fa-ticket me-2"></i>Jump to Showtimes
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Showtimes Section -->
+<section id="showtimes-section">
+  <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+    <h2 class="mm-section-title mb-0"><span class="mm-section-accent"></span>Available Cinemas &amp; Showtimes</h2>
+
+    <form action="{{ url_for('movies.details', movie_id=movie.movie_id) }}" method="GET" class="d-flex flex-wrap gap-2">
+      <select name="city" class="form-select form-select-sm mm-input w-auto" onchange="this.form.submit()">
+        <option value="">All Cities</option>
+        {% for c in cities %}
+          <option value="{{ c }}" {% if selected_city == c %}selected{% endif %}>{{ c }}</option>
+        {% endfor %}
+      </select>
+      <select name="date" class="form-select form-select-sm mm-input w-auto" onchange="this.form.submit()">
+        <option value="">All Dates</option>
+        {% for d in dates %}
+          <option value="{{ d }}" {% if selected_date == d %}selected{% endif %}>{{ d }}</option>
+        {% endfor %}
+      </select>
+    </form>
+  </div>
+
+  {% if theater_list %}
+    <div class="d-grid gap-4">
+      {% for entry in theater_list %}
+      <div class="mm-surface p-4">
+        <div class="d-flex flex-column flex-md-row align-items-md-center gap-3 mb-3 pb-3 border-bottom border-secondary border-opacity-25">
+          <img src="{{ entry.cinema.poster_url or '/static/images/cinemas/cinema_01.svg' }}" alt="{{ entry.cinema.cinema_name }}" class="rounded-3 border border-secondary border-opacity-25" width="128" height="72" style="object-fit: cover;">
+          <div>
+            <h5 class="fw-bold text-white mb-1">
+              <i class="fa-solid fa-location-dot text-danger me-2"></i>{{ entry.cinema.cinema_name }}
+              <span class="badge bg-dark border border-secondary text-warning ms-2">{{ entry.cinema.city }}</span>
+            </h5>
+            <p class="small text-secondary mb-0">{{ entry.cinema.address }} • {{ entry.cinema.amenities }}</p>
+          </div>
+        </div>
+
+        <div class="d-flex flex-wrap gap-3">
+          {% for show in entry.shows %}
+          <a href="{{ url_for('bookings.seat_selection', show_id=show.show_id) }}"
+             class="district-show-pill">
+            <span class="fw-bold text-success fs-6">{{ show.show_time }}</span>
+            <span class="small text-light">{{ show.show_date }} • {{ show.screen_name }}</span>
+            <span class="small text-warning mt-1">
+              From {{ currency }}{{ '%.0f'|format(show.pricing['Silver']) }} •
+              <span class="text-success fw-semibold">{{ show.available_seats }} seats</span>
+            </span>
+          </a>
+          {% endfor %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="mm-surface p-5 text-center">
+      <i class="fa-regular fa-calendar-xmark fa-2x text-warning mb-3"></i>
+      <h5 class="text-white">No showtimes currently scheduled</h5>
+      <p class="text-secondary mb-3">
+        {% if movie.status == 'coming_soon' %}
+          This movie is marked as Coming Soon. Check back closer to {{ movie.release_date }}!
+        {% else %}
+          Try selecting a different city or date filter, or explore other cinemas.
+        {% endif %}
+      </p>
+      <a href="{{ url_for('main.cinemas') }}" class="btn btn-mm-outline">Browse All Cinemas</a>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

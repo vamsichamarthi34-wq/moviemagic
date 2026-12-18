@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}403 Forbidden — {{ app_name }}{% endblock %}
+{% block content %}
+<div class="mm-surface p-5 text-center my-4">
+  <h1 class="display-4 fw-bold text-danger">403</h1>
+  <h3 class="text-white mb-2">Access Restricted</h3>
+  <p class="text-secondary mb-4">You do not have permission to view this resource.</p>
+  <a href="{{ url_for('main.index') }}" class="btn btn-mm-gold">Return Home</a>
+</div>
+{% endblock %}

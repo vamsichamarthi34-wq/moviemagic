@@ -1,0 +1,23 @@
+[Unit]
+Description=Gunicorn instance to serve Movie Magic Flask application
+After=network.target
+
+[Service]
+User=ubuntu
+Group=www-data
+WorkingDirectory=/opt/movie_magic
+EnvironmentFile=/opt/movie_magic/.env
+ExecStart=/opt/movie_magic/venv/bin/gunicorn \
+    --workers 3 \
+    --bind unix:/run/movie_magic/movie_magic.sock \
+    --access-logfile /var/log/movie_magic/access.log \
+    --error-logfile /var/log/movie_magic/error.log \
+    --timeout 60 \
+    app:app
+RuntimeDirectory=movie_magic
+RuntimeDirectoryMode=0755
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

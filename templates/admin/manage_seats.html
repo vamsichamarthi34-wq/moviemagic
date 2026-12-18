@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Manage Seat Availability — Admin — {{ app_name }}{% endblock %}
+
+{% block content %}
+{% include "admin/_nav.html" %}
+
+<div class="mm-surface-gold p-4 mb-4">
+  <div class="d-flex justify-content-between align-items-center">
+    <div>
+      <h5 class="fw-bold text-white mb-1">{{ movie.title if movie else show.movie_id }}</h5>
+      <p class="small text-warning mb-0">
+        {{ cinema.cinema_name if cinema else show.cinema_id }} • {{ show.show_date }} {{ show.show_time }} • Available: {{ show.available_seats }} / {{ show.seat_capacity }}
+      </p>
+    </div>
+    <a href="{{ url_for('admin.manage_shows') }}" class="btn btn-sm btn-mm-outline">Back to Shows</a>
+  </div>
+</div>
+
+<div class="mm-surface p-4" id="admin-seat-manager">
+  <p class="small text-secondary mb-3">
+    Click available seats to toggle maintenance/VIP hold (<span class="text-danger">Red = Blocked</span>). Already booked seats cannot be modified.
+  </p>
+
+  <div class="seat-grid-scroll mb-4">
+    {% for row_info in seat_rows %}
+    <div class="seat-row">
+      <span class="seat-row-label">{{ row_info.row }}</span>
+      {% for seat in row_info.seats %}
+        {% if seat.col == 7 %}<span class="seat-aisle-gap"></span>{% endif %}
+        <button type="button"
+                class="seat-btn admin-seat-toggle {{ seat.status }}"
+                data-seat="{{ seat.seat_id }}"
+                {% if seat.status == 'booked' %}disabled{% endif %}>
+          {{ seat.col }}
+        </button>
+      {% endfor %}
+    </div>
+    {% endfor %}
+  </div>
+
+  <form action="{{ url_for('admin.manage_show_seats', show_id=show.show_id) }}" method="POST">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" id="admin-blocked-seats-input" name="blocked_seats" value="{{ (show.blocked_seats or [])|join(',') }}">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+      <div class="small">
+        <span class="text-warning fw-semibold">Blocked Seats:</span>
+        <span id="admin-blocked-display" class="text-light">None</span>
+      </div>
+      <button type="submit" class="btn btn-mm-gold">Save Seat Availability</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

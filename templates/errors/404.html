@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}404 Not Found — {{ app_name }}{% endblock %}
+{% block content %}
+<div class="mm-surface p-5 text-center my-4">
+  <h1 class="display-4 fw-bold text-warning">404</h1>
+  <h3 class="text-white mb-2">Scene Not Found</h3>
+  <p class="text-secondary mb-4">The page or movie you requested could not be found.</p>
+  <a href="{{ url_for('main.index') }}" class="btn btn-mm-red">Back to Homepage</a>
+</div>
+{% endblock %}

@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}Edit {{ movie.title }} — Admin — {{ app_name }}{% endblock %}
+
+{% block content %}
+{% include "admin/_nav.html" %}
+
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="mm-surface-gold p-4">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="fw-bold text-white mb-0">Edit Movie: {{ movie.title }}</h5>
+        <a href="{{ url_for('admin.manage_movies') }}" class="btn btn-sm btn-mm-outline">Back</a>
+      </div>
+      <form action="{{ url_for('admin.edit_movie', movie_id=movie.movie_id) }}" method="POST">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="row g-3">
+          <div class="col-md-8">
+            <label class="form-label small text-warning">Title</label>
+            <input type="text" name="title" value="{{ movie.title }}" class="form-control mm-input" required>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label small text-warning">Status</label>
+            <select name="status" class="form-select mm-input">
+              <option value="now_showing" {% if movie.status == 'now_showing' %}selected{% endif %}>Now Showing</option>
+              <option value="coming_soon" {% if movie.status == 'coming_soon' %}selected{% endif %}>Coming Soon</option>
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small text-warning">Genre</label>
+            <input type="text" name="genre" value="{{ movie.genre }}" class="form-control mm-input" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small text-warning">Language</label>
+            <input type="text" name="language" value="{{ movie.language }}" class="form-control mm-input" required>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label small text-warning">Duration</label>
+            <input type="text" name="duration" value="{{ movie.duration }}" class="form-control mm-input" required>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label small text-warning">Rating</label>
+            <input type="number" step="0.1" min="0" max="10" name="rating" value="{{ movie.rating }}" class="form-control mm-input">
+          </div>
+          <div class="col-md-4">
+            <label class="form-label small text-warning">Release Date</label>
+            <input type="date" name="release_date" value="{{ movie.release_date }}" class="form-control mm-input" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small text-warning">Poster URL</label>
+            <input type="text" name="poster_url" value="{{ movie.poster_url }}" class="form-control mm-input">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small text-warning">Trailer URL</label>
+            <input type="url" name="trailer_url" value="{{ movie.trailer_url }}" class="form-control mm-input">
+          </div>
+          <div class="col-12">
+            <label class="form-label small text-warning">Cast &amp; Crew</label>
+            <input type="text" name="cast_crew" value="{{ movie.cast_crew }}" class="form-control mm-input">
+          </div>
+          <div class="col-12">
+            <label class="form-label small text-warning">Synopsis</label>
+            <textarea name="description" rows="4" class="form-control mm-input">{{ movie.description }}</textarea>
+          </div>
+          <div class="col-12 d-flex gap-4">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" name="is_trending" id="editTrend" {% if movie.is_trending %}checked{% endif %}>
+              <label class="form-check-label" for="editTrend">Trending</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" name="is_recommended" id="editRec" {% if movie.is_recommended %}checked{% endif %}>
+              <label class="form-check-label" for="editRec">Recommended</label>
+            </div>
+          </div>
+          <div class="col-12">
+            <button type="submit" class="btn btn-mm-gold px-4">Save Changes</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

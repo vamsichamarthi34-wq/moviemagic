@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% from "macros.html" import movie_card %}
+
+{% block title %}Browse Movies — {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-3">
+  <div>
+    <h1 class="h2 fw-bold mb-1"><span class="mm-section-accent me-2 align-middle"></span>Movies Catalog</h1>
+    <p class="text-secondary mb-0">Explore Indian blockbusters, Avatar, Marvel Universe, and IMAX releases.</p>
+  </div>
+  <span class="badge bg-dark border border-warning text-warning px-3 py-2 rounded-pill">
+    {{ movies|length }} Movie{{ '' if movies|length == 1 else 's' }} Found
+  </span>
+</div>
+
+<!-- District Quick Chips -->
+<div class="district-pill-bar mb-3">
+  <a href="{{ url_for('movies.catalog') }}" class="district-chip {% if not filters.industry and not filters.language and not filters.format %}active{% endif %}">All</a>
+  <a href="{{ url_for('movies.catalog', industry='Indian') }}" class="district-chip {% if filters.industry == 'Indian' %}active{% endif %}">Indian Cinema</a>
+  <a href="{{ url_for('movies.catalog', industry='Marvel') }}" class="district-chip {% if filters.industry == 'Marvel' %}active{% endif %}">Marvel Studios</a>
+  <a href="{{ url_for('movies.catalog', industry='Hollywood') }}" class="district-chip {% if filters.industry == 'Hollywood' %}active{% endif %}">Avatar &amp; Hollywood</a>
+  <a href="{{ url_for('movies.catalog', language='Telugu') }}" class="district-chip {% if filters.language == 'Telugu' %}active{% endif %}">Telugu</a>
+  <a href="{{ url_for('movies.catalog', language='Hindi') }}" class="district-chip {% if filters.language == 'Hindi' %}active{% endif %}">Hindi</a>
+  <a href="{{ url_for('movies.catalog', language='Tamil') }}" class="district-chip {% if filters.language == 'Tamil' %}active{% endif %}">Tamil</a>
+  <a href="{{ url_for('movies.catalog', format='IMAX') }}" class="district-chip {% if filters.format == 'IMAX' %}active{% endif %}">IMAX 3D</a>
+</div>
+
+<!-- Filter Bar -->
+<div class="mm-search-bar mb-4">
+  <form action="{{ url_for('movies.catalog') }}" method="GET" class="row g-3 align-items-end">
+    <div class="col-md-3">
+      <label for="f-q" class="form-label small text-warning">Search Title / Cast</label>
+      <input id="f-q" type="text" name="q" value="{{ filters.q }}" class="form-control mm-input" placeholder="e.g. Avatar, Pushpa, Marvel...">
+    </div>
+    <div class="col-md-2">
+      <label for="f-city" class="form-label small text-warning">City</label>
+      <select id="f-city" name="city" class="form-select mm-input">
+        <option value="">All Cities</option>
+        {% for c in cities %}
+          <option value="{{ c }}" {% if filters.city == c %}selected{% endif %}>{{ c }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-2">
+      <label for="f-genre" class="form-label small text-warning">Genre</label>
+      <select id="f-genre" name="genre" class="form-select mm-input">
+        <option value="">All Genres</option>
+        {% for g in genres %}
+          <option value="{{ g }}" {% if filters.genre == g %}selected{% endif %}>{{ g }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-2">
+      <label for="f-lang" class="form-label small text-warning">Language</label>
+      <select id="f-lang" name="language" class="form-select mm-input">
+        <option value="">All Languages</option>
+        {% for lang in languages %}
+          <option value="{{ lang }}" {% if filters.language == lang %}selected{% endif %}>{{ lang }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-2">
+      <label for="f-status" class="form-label small text-warning">Status</label>
+      <select id="f-status" name="status" class="form-select mm-input">
+        <option value="">All</option>
+        <option value="now_showing" {% if filters.status == 'now_showing' %}selected{% endif %}>Now Showing</option>
+        <option value="coming_soon" {% if filters.status == 'coming_soon' %}selected{% endif %}>Coming Soon</option>
+      </select>
+    </div>
+    <div class="col-md-1 d-grid">
+      <button type="submit" class="btn btn-mm-gold" title="Apply Filters">
+        <i class="fa-solid fa-filter"></i>
+      </button>
+    </div>
+  </form>
+  {% if filters.q or filters.city or filters.genre or filters.language or filters.status or filters.industry or filters.format %}
+    <div class="mt-2">
+      <a href="{{ url_for('movies.catalog') }}" class="small text-danger"><i class="fa-solid fa-rotate-left me-1"></i>Clear all filters</a>
+    </div>
+  {% endif %}
+</div>
+
+<div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+  {% for movie in movies %}
+    <div class="col">{{ movie_card(movie) }}</div>
+  {% else %}
+    <div class="col-12">
+      <div class="mm-surface p-5 text-center">
+        <i class="fa-solid fa-film fa-3x text-secondary mb-3"></i>
+        <h4 class="text-white">No movies match your filters</h4>
+        <p class="text-secondary mb-3">Try clearing one or more filters to view all available titles.</p>
+        <a href="{{ url_for('movies.catalog') }}" class="btn btn-mm-outline">Reset Filters</a>
+      </div>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}

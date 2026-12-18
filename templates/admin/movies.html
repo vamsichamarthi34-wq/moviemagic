@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+{% block title %}Manage Movies — Admin — {{ app_name }}{% endblock %}
+
+{% block content %}
+{% include "admin/_nav.html" %}
+
+<div class="row g-4">
+  <!-- Add Movie Form -->
+  <div class="col-lg-4">
+    <div class="mm-surface-gold p-4">
+      <h5 class="fw-bold text-white mb-3"><i class="fa-solid fa-plus text-warning me-2"></i>Add New Movie</h5>
+      <form action="{{ url_for('admin.manage_movies') }}" method="POST">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="mb-2">
+          <label class="form-label small text-warning">Title *</label>
+          <input type="text" name="title" class="form-control form-control-sm mm-input" required>
+        </div>
+        <div class="row g-2 mb-2">
+          <div class="col-6">
+            <label class="form-label small text-warning">Genre *</label>
+            <input type="text" name="genre" class="form-control form-control-sm mm-input" placeholder="Sci-Fi, Action" required>
+          </div>
+          <div class="col-6">
+            <label class="form-label small text-warning">Language *</label>
+            <input type="text" name="language" class="form-control form-control-sm mm-input" placeholder="English" required>
+          </div>
+        </div>
+        <div class="row g-2 mb-2">
+          <div class="col-4">
+            <label class="form-label small text-warning">Duration *</label>
+            <input type="text" name="duration" class="form-control form-control-sm mm-input" placeholder="2h 18m" required>
+          </div>
+          <div class="col-4">
+            <label class="form-label small text-warning">Rating</label>
+            <input type="number" step="0.1" min="0" max="10" name="rating" value="8.5" class="form-control form-control-sm mm-input">
+          </div>
+          <div class="col-4">
+            <label class="form-label small text-warning">Status</label>
+            <select name="status" class="form-select form-select-sm mm-input">
+              <option value="now_showing">Now Showing</option>
+              <option value="coming_soon">Coming Soon</option>
+            </select>
+          </div>
+        </div>
+        <div class="mb-2">
+          <label class="form-label small text-warning">Release Date *</label>
+          <input type="date" name="release_date" class="form-control form-control-sm mm-input" required>
+        </div>
+        <div class="mb-2">
+          <label class="form-label small text-warning">Poster URL</label>
+          <input type="text" name="poster_url" value="/static/images/posters/poster_01.svg" class="form-control form-control-sm mm-input">
+        </div>
+        <div class="mb-2">
+          <label class="form-label small text-warning">Trailer URL</label>
+          <input type="url" name="trailer_url" placeholder="https://www.youtube.com/watch?v=..." class="form-control form-control-sm mm-input">
+        </div>
+        <div class="mb-2">
+          <label class="form-label small text-warning">Cast &amp; Crew</label>
+          <input type="text" name="cast_crew" class="form-control form-control-sm mm-input" placeholder="Director, Lead Actors">
+        </div>
+        <div class="mb-2">
+          <label class="form-label small text-warning">Synopsis</label>
+          <textarea name="description" rows="3" class="form-control form-control-sm mm-input"></textarea>
+        </div>
+        <div class="d-flex gap-3 mb-3">
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" name="is_trending" id="addTrending">
+            <label class="form-check-label small" for="addTrending">Trending</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" name="is_recommended" id="addRec">
+            <label class="form-check-label small" for="addRec">Recommended</label>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-mm-red btn-sm w-100 py-2">Add Movie</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Movies Table -->
+  <div class="col-lg-8">
+    <div class="mm-surface p-4">
+      <h5 class="fw-bold text-white mb-3">All Movies ({{ movies|length }})</h5>
+      <div class="table-responsive">
+        <table class="table table-mm align-middle mb-0">
+          <thead>
+            <tr>
+              <th>Movie</th>
+              <th>Genre / Lang</th>
+              <th>Status</th>
+              <th>Rating</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for m in movies %}
+            <tr>
+              <td>
+                <div class="fw-bold text-white">{{ m.title }}</div>
+                <div class="small text-secondary">{{ m.duration }} • {{ m.release_date }}</div>
+              </td>
+              <td class="small">{{ m.genre }}<div class="text-secondary">{{ m.language }}</div></td>
+              <td>
+                <span class="badge {% if m.status == 'now_showing' %}bg-danger{% else %}bg-warning text-dark{% endif %}">
+                  {{ m.status|replace('_', ' ')|title }}
+                </span>
+              </td>
+              <td class="text-warning fw-bold">{{ m.rating }}</td>
+              <td>
+                <div class="d-flex gap-2">
+                  <a href="{{ url_for('admin.edit_movie', movie_id=m.movie_id) }}" class="btn btn-sm btn-mm-outline">Edit</a>
+                  <form action="{{ url_for('admin.delete_movie', movie_id=m.movie_id) }}" method="POST" onsubmit="return confirm('Delete {{ m.title }}?');">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

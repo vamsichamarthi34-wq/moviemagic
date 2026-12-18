@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% block title %}Manage Showtimes — Admin — {{ app_name }}{% endblock %}
+
+{% block content %}
+{% include "admin/_nav.html" %}
+
+<div class="row g-4">
+  <div class="col-lg-4">
+    <div class="mm-surface-gold p-4">
+      <h5 class="fw-bold text-white mb-3"><i class="fa-solid fa-clock text-warning me-2"></i>Schedule Showtime</h5>
+      <form action="{{ url_for('admin.manage_shows') }}" method="POST">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="mb-2">
+          <label class="form-label small text-warning">Movie *</label>
+          <select name="movie_id" class="form-select form-select-sm mm-input" required>
+            {% for m in movies %}
+              <option value="{{ m.movie_id }}">{{ m.title }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="mb-2">
+          <label class="form-label small text-warning">Cinema *</label>
+          <select name="cinema_id" class="form-select form-select-sm mm-input" required>
+            {% for c in cinemas %}
+              <option value="{{ c.cinema_id }}">{{ c.cinema_name }} ({{ c.city }})</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="row g-2 mb-2">
+          <div class="col-6">
+            <label class="form-label small text-warning">Date *</label>
+            <input type="date" name="show_date" class="form-control form-control-sm mm-input" required>
+          </div>
+          <div class="col-6">
+            <label class="form-label small text-warning">Time *</label>
+            <input type="text" name="show_time" placeholder="07:30 PM" class="form-control form-control-sm mm-input" required>
+          </div>
+        </div>
+        <div class="mb-2">
+          <label class="form-label small text-warning">Screen / Auditorium</label>
+          <input type="text" name="screen_name" value="Audi 1 - IMAX" class="form-control form-control-sm mm-input">
+        </div>
+        <div class="row g-2 mb-3">
+          <div class="col-4">
+            <label class="form-label small text-warning">Silver ({{ currency }})</label>
+            <input type="number" step="10" name="price_silver" value="180.00" class="form-control form-control-sm mm-input">
+          </div>
+          <div class="col-4">
+            <label class="form-label small text-warning">Gold ({{ currency }})</label>
+            <input type="number" step="10" name="price_gold" value="280.00" class="form-control form-control-sm mm-input">
+          </div>
+          <div class="col-4">
+            <label class="form-label small text-warning">Platinum ({{ currency }})</label>
+            <input type="number" step="10" name="price_platinum" value="450.00" class="form-control form-control-sm mm-input">
+          </div>
+        </div>
+        <button type="submit" class="btn btn-mm-red w-100">Create Showtime</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="col-lg-8">
+    <div class="mm-surface p-4">
+      <h5 class="fw-bold text-white mb-3">Scheduled Shows ({{ shows|length }})</h5>
+      <div class="table-responsive">
+        <table class="table table-mm align-middle mb-0">
+          <thead>
+            <tr>
+              <th>Movie &amp; Cinema</th>
+              <th>Schedule</th>
+              <th>Seats</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for s in shows %}
+            {% set mov = movies_by_id.get(s.movie_id) %}
+            {% set cin = cinemas_by_id.get(s.cinema_id) %}
+            <tr>
+              <td>
+                <div class="fw-bold text-white">{{ mov.title if mov else s.movie_id }}</div>
+                <div class="small text-secondary">{{ cin.cinema_name if cin else s.cinema_id }} ({{ cin.city if cin else '' }})</div>
+              </td>
+              <td class="small">
+                <span class="text-warning fw-semibold">{{ s.show_date }}</span> • {{ s.show_time }}
+                <div class="text-secondary">{{ s.screen_name }}</div>
+              </td>
+              <td class="small">
+                <span class="text-success fw-bold">{{ s.available_seats }}</span> / {{ s.seat_capacity }}
+              </td>
+              <td>
+                <div class="d-flex gap-2">
+                  <a href="{{ url_for('admin.manage_show_seats', show_id=s.show_id) }}" class="btn btn-sm btn-mm-outline">Seats</a>
+                  <form action="{{ url_for('admin.delete_show', show_id=s.show_id) }}" method="POST" onsubmit="return confirm('Delete this showtime?');">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

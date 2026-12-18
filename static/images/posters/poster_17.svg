@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600">
+  <defs>
+    <linearGradient id="sky8" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1a0e02"/>
+      <stop offset="55%" stop-color="#7c2d12"/>
+      <stop offset="100%" stop-color="#9a3412"/>
+    </linearGradient>
+    <linearGradient id="scrim8" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#05060b" stop-opacity="0"/>
+      <stop offset="65%" stop-color="#05060b" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#05060b" stop-opacity="0.96"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="600" fill="url(#sky8)"/>
+  
+      <circle cx="163" cy="211" r="0.6" fill="#fb923c" opacity="0.25"/><circle cx="300" cy="300" r="1.2" fill="#fb923c" opacity="0.39"/><circle cx="77" cy="49" r="1.7999999999999998" fill="#fb923c" opacity="0.53"/><circle cx="214" cy="138" r="0.6" fill="#fb923c" opacity="0.67"/><circle cx="351" cy="227" r="1.2" fill="#fb923c" opacity="0.81"/><circle cx="128" cy="316" r="1.7999999999999998" fill="#fb923c" opacity="0.25"/><circle cx="265" cy="65" r="0.6" fill="#fb923c" opacity="0.39"/><circle cx="42" cy="154" r="1.2" fill="#fb923c" opacity="0.53"/><circle cx="179" cy="243" r="1.7999999999999998" fill="#fb923c" opacity="0.67"/><circle cx="316" cy="332" r="0.6" fill="#fb923c" opacity="0.81"/><circle cx="93" cy="81" r="1.2" fill="#fb923c" opacity="0.25"/><circle cx="230" cy="170" r="1.7999999999999998" fill="#fb923c" opacity="0.39"/><circle cx="367" cy="259" r="0.6" fill="#fb923c" opacity="0.53"/><circle cx="144" cy="348" r="1.2" fill="#fb923c" opacity="0.67"/><circle cx="281" cy="97" r="1.7999999999999998" fill="#fb923c" opacity="0.81"/><circle cx="58" cy="186" r="0.6" fill="#fb923c" opacity="0.25"/><circle cx="195" cy="275" r="1.2" fill="#fb923c" opacity="0.39"/><circle cx="332" cy="24" r="1.7999999999999998" fill="#fb923c" opacity="0.53"/><circle cx="109" cy="113" r="0.6" fill="#fb923c" opacity="0.67"/><circle cx="246" cy="202" r="1.2" fill="#fb923c" opacity="0.81"/><circle cx="23" cy="291" r="1.7999999999999998" fill="#fb923c" opacity="0.25"/><circle cx="160" cy="40" r="0.6" fill="#fb923c" opacity="0.39"/><circle cx="297" cy="129" r="1.2" fill="#fb923c" opacity="0.53"/><circle cx="74" cy="218" r="1.7999999999999998" fill="#fb923c" opacity="0.67"/><circle cx="211" cy="307" r="0.6" fill="#fb923c" opacity="0.81"/><circle cx="348" cy="56" r="1.2" fill="#fb923c" opacity="0.25"/><circle cx="125" cy="145" r="1.7999999999999998" fill="#fb923c" opacity="0.39"/><circle cx="262" cy="234" r="0.6" fill="#fb923c" opacity="0.53"/><circle cx="39" cy="323" r="1.2" fill="#fb923c" opacity="0.67"/><circle cx="176" cy="72" r="1.7999999999999998" fill="#fb923c" opacity="0.81"/><circle cx="313" cy="161" r="0.6" fill="#fb923c" opacity="0.25"/><circle cx="90" cy="250" r="1.2" fill="#fb923c" opacity="0.39"/><circle cx="227" cy="339" r="1.7999999999999998" fill="#fb923c" opacity="0.53"/><circle cx="364" cy="88" r="0.6" fill="#fb923c" opacity="0.67"/><circle cx="141" cy="177" r="1.2" fill="#fb923c" opacity="0.81"/>
+      <circle cx="200" cy="180" r="105" fill="#ea580c" opacity="0.28"/>
+      <!-- Sacred Folklore Crown & Fire Aura -->
+      <path d="M130 220 Q200 75 270 220" fill="none" stroke="#fbbf24" stroke-width="5"/>
+      <path d="M145 210 Q200 102 255 210" fill="none" stroke="#ef4444" stroke-width="3"/>
+      <circle cx="200" cy="188" r="38" fill="#120702" stroke="#fbbf24" stroke-width="3"/>
+      <path d="M182 178 L194 178 M206 178 L218 178 M190 202 Q200 194 210 202" stroke="#fde047" stroke-width="3" stroke-linecap="round"/>
+      <!-- Torch & Flames -->
+      <path d="M85 335 L95 245 M315 335 L305 245" stroke="#fbbf24" stroke-width="4"/>
+      <circle cx="95" cy="235" r="16" fill="#f97316" opacity="0.7"/>
+      <circle cx="305" cy="235" r="16" fill="#f97316" opacity="0.7"/>
+    
+  <rect width="400" height="600" fill="url(#scrim8)"/>
+  <rect x="14" y="14" width="372" height="572" rx="16" fill="none" stroke="#fbbf24" stroke-opacity="0.35" stroke-width="1.5"/>
+  <text x="200" y="42" text-anchor="middle" fill="#fbbf24" font-family="Arial,sans-serif" font-size="11" font-weight="bold" letter-spacing="3">HOMBALE FILMS • RISHAB SHETTY</text>
+  <text x="200" y="428" text-anchor="middle" fill="#ffffff" font-family="Georgia,serif" font-size="36" font-weight="bold" letter-spacing="2">KANTARA</text>
+  <text x="200" y="464" text-anchor="middle" fill="#fbbf24" font-family="Arial,sans-serif" font-size="20" font-weight="bold" letter-spacing="3">A LEGEND RISES</text>
+  <text x="200" y="504" text-anchor="middle" fill="#cbd5e1" font-family="Arial,sans-serif" font-size="9.5" letter-spacing="1.4">RISHAB SHETTY • SAPTHAMI GOWDA • KISHORE</text>
+  <rect x="86" y="528" width="228" height="26" rx="13" fill="rgba(0,0,0,0.65)" stroke="#fbbf24" stroke-opacity="0.55"/>
+  <text x="200" y="545" text-anchor="middle" fill="#f8fafc" font-family="Arial,sans-serif" font-size="10.5" font-weight="bold" letter-spacing="1.5">KANNADA FOLKLORE • DOLBY ATMOS</text>
+</svg>

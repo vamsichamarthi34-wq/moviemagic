@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}{{ app_name }} — {{ app_tagline }}{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+  {% block head_extra %}{% endblock %}
+</head>
+<body>
+  <!-- Falling Snow Crystals Background Effect -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- District-Inspired Navigation Bar -->
+  <nav class="navbar navbar-expand-lg mm-navbar sticky-top">
+    <div class="container">
+      <div class="d-flex align-items-center gap-3">
+        <a class="navbar-brand mm-brand me-0" href="{{ url_for('main.index') }}">
+          <img src="{{ url_for('static', filename='images/logo.svg') }}" alt="Movie Magic Logo" width="38" height="38">
+          <div>
+            <span class="mm-brand-name">{{ app_name }}</span>
+            <span class="mm-brand-tag d-none d-sm-block">CINEMA • DISTRICT EXPERIENCE</span>
+          </div>
+        </a>
+
+        <!-- City Selector Pill -->
+        {% if nav_cities %}
+        <div class="dropdown d-none d-md-block">
+          <button class="district-city-pill dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="fa-solid fa-location-dot text-warning"></i>
+            <span>{{ request.args.get('city') or 'All India Cities' }}</span>
+          </button>
+          <ul class="dropdown-menu bg-dark border-secondary">
+            <li><a class="dropdown-item text-light" href="{{ url_for('main.index') }}">All India Cities</a></li>
+            <li><hr class="dropdown-divider border-secondary"></li>
+            {% for city in nav_cities %}
+              <li><a class="dropdown-item text-light" href="{{ url_for('main.cinemas', city=city) }}">{{ city }}</a></li>
+            {% endfor %}
+          </ul>
+        </div>
+        {% endif %}
+      </div>
+
+      <button class="navbar-toggler border-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-1 district-nav-pills">
+          <li class="nav-item">
+            <a class="nav-link {% if request.endpoint == 'main.index' %}active{% endif %}" href="{{ url_for('main.index') }}">
+              <i class="fa-solid fa-sparkles me-1"></i>For You
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if request.blueprint == 'movies' %}active{% endif %}" href="{{ url_for('movies.catalog') }}">
+              <i class="fa-solid fa-film me-1"></i>Movies
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if request.endpoint == 'main.cinemas' %}active{% endif %}" href="{{ url_for('main.cinemas') }}">
+              <i class="fa-solid fa-clapperboard me-1"></i>Cinemas
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if request.endpoint == 'bookings.my_bookings' %}active{% endif %}" href="{{ url_for('bookings.my_bookings') }}">
+              <i class="fa-solid fa-ticket me-1"></i>My Bookings
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if request.endpoint == 'main.about' %}active{% endif %}" href="{{ url_for('main.about') }}">
+              About Us
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if request.endpoint == 'main.contact' %}active{% endif %}" href="{{ url_for('main.contact') }}">
+              Contact
+            </a>
+          </li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-2">
+          {% if current_user.is_authenticated %}
+            {% if current_user.is_admin %}
+              <a href="{{ url_for('admin.dashboard') }}" class="btn btn-sm btn-mm-gold">
+                <i class="fa-solid fa-shield-halved me-1"></i>Admin
+              </a>
+            {% endif %}
+            <div class="dropdown">
+              <button class="btn btn-sm btn-mm-outline dropdown-toggle rounded-pill px-3" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <i class="fa-regular fa-circle-user me-1"></i>{{ current_user.name.split()[0] }}
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end bg-dark border-secondary">
+                <li><a class="dropdown-item text-light" href="{{ url_for('bookings.dashboard') }}"><i class="fa-solid fa-gauge me-2 text-warning"></i>Dashboard</a></li>
+                <li><a class="dropdown-item text-light" href="{{ url_for('bookings.my_bookings') }}"><i class="fa-solid fa-ticket me-2 text-warning"></i>My Bookings</a></li>
+                {% if current_user.is_admin %}
+                  <li><a class="dropdown-item text-warning" href="{{ url_for('admin.dashboard') }}"><i class="fa-solid fa-sliders me-2"></i>Admin Panel</a></li>
+                {% endif %}
+                <li><hr class="dropdown-divider border-secondary"></li>
+                <li>
+                  <form action="{{ url_for('auth.logout') }}" method="POST" class="d-inline">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit" class="dropdown-item text-danger"><i class="fa-solid fa-right-from-bracket me-2"></i>Sign Out</button>
+                  </form>
+                </li>
+              </ul>
+            </div>
+          {% else %}
+            <a href="{{ url_for('auth.login') }}" class="btn btn-sm btn-mm-outline rounded-pill px-3">Login</a>
+            <a href="{{ url_for('auth.register') }}" class="btn btn-sm btn-mm-red rounded-pill px-3">Register</a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Flash Notifications -->
+  <div class="container mt-3">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }} alert-dismissible fade show border-0 shadow-sm" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+  </div>
+
+  <!-- Main Content -->
+  <main class="container py-4">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Footer -->
+  <footer class="mm-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <img src="{{ url_for('static', filename='images/logo.svg') }}" alt="Logo" width="32" height="32">
+            <span class="mm-brand-name fs-5">{{ app_name }}</span>
+          </div>
+          <p class="text-warning small mb-2 fw-semibold">"{{ app_tagline }}"</p>
+          <p class="text-secondary small mb-3">
+            Smart cloud-native movie ticket booking platform built with Python Flask, Amazon DynamoDB, Amazon SNS, AWS IAM, and Amazon EC2.
+          </p>
+          <div class="d-flex gap-2">
+            <a href="#" class="mm-social-icon" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="mm-social-icon" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="mm-social-icon" aria-label="X Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" class="mm-social-icon" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h6 class="text-warning text-uppercase small fw-bold mb-3">Explore</h6>
+          <ul class="list-unstyled small d-grid gap-2">
+            <li><a href="{{ url_for('main.index') }}" class="text-secondary">For You</a></li>
+            <li><a href="{{ url_for('movies.catalog', industry='Indian') }}" class="text-secondary">Indian Cinema</a></li>
+            <li><a href="{{ url_for('movies.catalog', industry='Hollywood') }}" class="text-secondary">Avatar &amp; Marvel</a></li>
+            <li><a href="{{ url_for('main.cinemas') }}" class="text-secondary">Cinemas &amp; Shows</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h6 class="text-warning text-uppercase small fw-bold mb-3">Account &amp; Support</h6>
+          <ul class="list-unstyled small d-grid gap-2">
+            <li><a href="{{ url_for('bookings.my_bookings') }}" class="text-secondary">My Bookings</a></li>
+            <li><a href="{{ url_for('bookings.dashboard') }}" class="text-secondary">User Dashboard</a></li>
+            <li><a href="{{ url_for('main.about') }}" class="text-secondary">Cloud Architecture</a></li>
+            <li><a href="{{ url_for('main.contact') }}" class="text-secondary">Contact Support</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3">
+          <h6 class="text-warning text-uppercase small fw-bold mb-3">Contact Us</h6>
+          <p class="text-secondary small mb-1"><i class="fa-solid fa-location-dot text-danger me-2"></i>100 Cinema Boulevard, Hyderabad</p>
+          <p class="text-secondary small mb-1"><i class="fa-solid fa-envelope text-danger me-2"></i>support@moviemagic.demo</p>
+          <p class="text-secondary small mb-2"><i class="fa-solid fa-phone text-danger me-2"></i>+91 1800 555 0199</p>
+          <span class="badge bg-dark border border-secondary text-secondary">
+            Backend: {{ db_backend|upper }} | SNS: {{ 'LIVE' if sns_enabled else 'LOCAL DEV' }}
+          </span>
+        </div>
+      </div>
+      <hr class="border-secondary opacity-25 my-4">
+      <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center small text-secondary">
+        <span>&copy; {{ current_year }} {{ app_name }}. Academic Cloud Computing Capstone Project.</span>
+        <span>Demo Booking System — No real payments are charged.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
